@@ -83,6 +83,27 @@ export const THEORY_PART_3: Record<string, TheoryModule> = {
           te: 'Full, Complete, Perfect మరియు Skewed Binary Trees మధ్య తేడాలు మరియు O(1) space Morris Traversal.',
         },
       },
+      {
+        title: { en: 'Iterative DFS Traversals (1-Stack & 2-Stack)', te: 'Iterative DFS Traversals (Stack ఉపయోగించి)' },
+        content: {
+          en: 'Iterative Preorder: push `root`, pop `cur`, print, push `right` then `left`. Iterative Inorder: push all left nodes down to null, pop, print, move to `right`. Iterative Postorder: either use 2 stacks (reverse of Root-Right-Left) or 1 stack with a `lastVisited` pointer. All run in O(n) time and O(H) space.',
+          te: 'Recursion లేకుండా Stack తో Preorder, Inorder మరియు Postorder traversals ను O(n) లో చేయవచ్చు.',
+        },
+      },
+      {
+        title: { en: 'Zigzag, Boundary, Vertical Order & Top/Bottom/Side Views', te: 'Zigzag, Boundary, Vertical Order & Tree Views' },
+        content: {
+          en: 'Zigzag BFS toggles left-to-right vs right-to-left per level. Boundary Traversal prints: root → left boundary (excluding leaves) → all leaves (left-to-right) → right boundary bottom-up. Vertical Order maps `(horizontalDistance, level)` using BFS. Top View takes the first node at each `hd`; Bottom View takes the last node at each `hd`; Left/Right Views take the first/last node at each `level`.',
+          te: 'Zigzag, Boundary మరియు Vertical Order traversals తో పాటు Top, Bottom, Left, Right views ను BFS మరియు horizontal distance (hd) తో పొందవచ్చు.',
+        },
+      },
+      {
+        title: { en: 'Tree Construction & Serialization / Deserialization', te: 'Tree Construction & Serialization / Deserialization' },
+        content: {
+          en: 'A unique Binary Tree can be reconstructed from `Preorder + Inorder` (or `Postorder + Inorder`) in O(n) using a HashMap of Inorder indices. Serialization encodes the tree into a string using BFS/Preorder with `#` markers for `nullptr`, and Deserialization rebuilds the exact tree in O(n) time.',
+          te: 'Preorder + Inorder తో O(n) లో Binary Tree ను నిర్మించవచ్చు. `#` (null) గుర్తులతో tree ను string గా serialize మరియు deserialize చేయవచ్చు.',
+        },
+      },
     ],
     applications: [
       { en: 'Syntax trees in compilers, Huffman trees, decision trees, DOM.', te: 'Compilers లో syntax trees, Huffman trees, DOM.' },
@@ -189,6 +210,13 @@ export const THEORY_PART_3: Record<string, TheoryModule> = {
         content: {
           en: 'AVL Trees enforce `|bf| <= 1` via LL, RR, LR, RL rotations in O(log n). Segment Trees answer range queries (`sum/min/max`) and range updates (via Lazy Propagation) in O(log n). Fenwick Trees (BIT) compute prefix sums in O(log n) using `i += i & -i`. Binary Lifting precomputes `up[u][k]` (2^k-th ancestor) for O(log n) LCA queries.',
           te: 'AVL rotations, Segment Trees (Lazy Propagation), Fenwick Tree (BIT) మరియు Binary Lifting తో O(log n) LCA.',
+        },
+      },
+      {
+        title: { en: 'BST Deletion, Floor/Ceil, Sparse Tables & Tree DP', te: 'BST Deletion, Floor/Ceil, Sparse Tables & Tree DP' },
+        content: {
+          en: 'BST Deletion has 3 cases: (1) leaf → delete directly, (2) 1 child → bypass node, (3) 2 children → replace value with Inorder Successor (smallest in right subtree) and delete successor. Floor is largest key <= target; Ceil is smallest key >= target. Sparse Tables answer static Range Minimum Queries (RMQ) in O(1) after O(n log n) build. Tree DP computes subtree states bottom-up (e.g., max independent set / diameter / rerooting DP).',
+          te: 'BST లో 2 children ఉన్న node ను delete చేయడానికి Inorder Successor వాడతారు. Static RMQ కు Sparse Table O(1) query ఇస్తుంది.',
         },
       },
     ],
@@ -547,6 +575,13 @@ public:
         content: {
           en: 'Insert all numbers bit-by-bit (bit 30 down to 0). To maximize `x ^ y`, greedily take the opposite bit `1 - bit` at each level if it exists.',
           te: 'సంఖ్యల bits ను (30 నుండి 0 వరకు) Trie లో వేసి, గరిష్ట XOR కోసం ప్రతి స్థాయిలో వ్యతిరేక bit (`1 - bit`) ను ఎంచుకుంటాము.',
+        },
+      },
+      {
+        title: { en: 'Trie II (Prefix Counts, Erase) & Compressed Radix Tree', te: 'Trie II (Prefix Counts, Erase) & Compressed Trie' },
+        content: {
+          en: 'Trie II adds `cntPrefix` and `cntEndWith` integers to every node so `countWordsEqualTo`, `countWordsStartingWith`, and `erase(word)` (decrementing counters along the path) all run in O(L). A Compressed Trie (Radix Tree) merges single-child chains into one edge-labeled string to reduce memory overhead.',
+          te: 'Trie II లో ప్రతి node వద్ద `cntPrefix`, `cntEndWith` ఉంచి O(L) లో `erase` మరియు prefix counting చేయవచ్చు.',
         },
       },
     ],

@@ -96,8 +96,22 @@ int countDigits(int n) {
       {
         title: { en: 'Frequency Hashing Basics', te: 'Frequency Hashing ప్రాథమికాలు' },
         content: {
-          en: 'Instead of scanning the array for every query in O(n), pre-compute counts in an array (when values ≤ 10^6) or unordered_map<int, int> so each lookup takes O(1) average time.',
+          en: 'Instead of scanning the array for every query in O(n), pre-compute counts in an array (when values <= 10^6) or unordered_map<int, int> so each lookup takes O(1) average time.',
           te: 'ప్రతి query కి array మొత్తం వెతకకుండా, ముందే frequency array లేదా unordered_map లో counts store చేస్తే ప్రతి lookup సగటున O(1) లో పూర్తవుతుంది.',
+        },
+      },
+      {
+        title: { en: 'Modular Arithmetic & Binary Exponentiation', te: 'Modular Arithmetic & Binary Exponentiation' },
+        content: {
+          en: 'To prevent overflow when answers grow huge, compute `(a + b) % M = ((a % M) + (b % M)) % M` and `(a * b) % M = ((a % M) * (b % M)) % M` (commonly `M = 10^9 + 7`). Binary Exponentiation computes `a^b % M` in O(log b) by squaring `a` and halving `b` each step.',
+          te: 'పెద్ద సంఖ్యలలో overflow కాకుండా `M = 10^9 + 7` తో modulo చేస్తాము. Binary Exponentiation `a^b % M` ను O(log b) లో లెక్కిస్తుంది.',
+        },
+      },
+      {
+        title: { en: 'Sieve of Eratosthenes & Prime Factorization', te: 'Sieve of Eratosthenes & Prime Factorization' },
+        content: {
+          en: 'To find all primes up to N, mark multiples of each prime `p` starting from `p * p` in `isPrime[0..N]`. This runs in O(N log log N) time! Prime factorization of a single number `n` takes O(√n) by dividing out factors `d` from 2 up to `√n`.',
+          te: 'N వరకు ఉన్న అన్ని ప్రధాన సంఖ్యలను (primes) కనుగొనడానికి Sieve of Eratosthenes O(N log log N) లో పనిచేస్తుంది.',
         },
       },
     ],
@@ -221,6 +235,20 @@ void mergeSort(vector<int>& arr, int low, int high) {
         content: {
           en: 'Use Insertion Sort for nearly-sorted or tiny arrays (best case O(n)). Use Merge Sort when stability or guaranteed O(n log n) worst-case is required. Use Quick Sort for fast in-place average O(n log n) with good cache locality.',
           te: 'దాదాపు sort అయిన లేదా చిన్న arrays కు Insertion Sort, stability మరియు ఖచ్చితమైన O(n log n) కోసం Merge Sort, మరియు వేగవంతమైన in-place average O(n log n) కోసం Quick Sort వాడతారు.',
+        },
+      },
+      {
+        title: { en: 'Non-Comparison Sorts: Counting, Radix & Bucket Sort', te: 'Counting Sort, Radix Sort & Bucket Sort' },
+        content: {
+          en: 'When keys are integers in a small range `[0..K]`, Counting Sort sorts in O(n + K) time without comparisons. Radix Sort sorts digit-by-digit from LSB to MSB using Counting Sort in O(d · (n + b)). Bucket Sort distributes uniform floats/frequencies into buckets and sorts each bucket in O(n) average time.',
+          te: 'సంఖ్యలు చిన్న పరిధిలో ఉన్నప్పుడు Counting Sort O(n + K) లో, అంకెలవారీగా Radix Sort O(d·(n+b)) లో sort చేస్తాయి.',
+        },
+      },
+      {
+        title: { en: 'Custom Comparators & Strict Weak Ordering', te: 'Custom Comparators & Strict Weak Ordering' },
+        content: {
+          en: 'In C++ `sort(v.begin(), v.end(), cmp)`, the comparator must return `true` if `a` strictly precedes `b` (`a < b`). Never use `<=` in a comparator—returning `true` for equal elements violates strict weak ordering and can crash `std::sort`.',
+          te: 'C++ `std::sort` comparator లో ఎప్పుడూ `<` లేదా `>` మాత్రమే వాడాలి; `<=` వాడితే runtime crash కావచ్చు.',
         },
       },
     ],
@@ -464,6 +492,13 @@ auto it = lower_bound(arr.begin(), arr.end(), target);`,
           te: '"Minimum possible maximum" లేదా "Maximum possible minimum" అడిగినప్పుడు (Koko Eating Bananas, Aggressive Cows), `canDo(mid)` function రాసి answer range పై Binary Search చేస్తాము.',
         },
       },
+      {
+        title: { en: 'Lower Bound, Upper Bound & 2D Matrix Search', te: 'Lower Bound, Upper Bound & 2D Matrix Binary Search' },
+        content: {
+          en: '`lower_bound` finds the first index with `arr[i] >= x`; `upper_bound` finds the first index with `arr[i] > x`. Count of `x` = `upper_bound - lower_bound`. On a fully sorted M×N matrix, treat `[0 .. M*N - 1]` as a virtual 1D array using `row = mid / N, col = mid % N` in O(log(M·N)). On a row-and-column-wise sorted matrix, start at top-right `(0, N-1)` in O(M + N).',
+          te: '`upper_bound - lower_bound` ద్వారా `x` ఎన్నిసార్లు వచ్చిందో O(log n) లో తెలుస్తుంది. Sorted 2D matrix లో `mid / N, mid % N` తో Binary Search చేయవచ్చు.',
+        },
+      },
     ],
     applications: [
       { en: 'Database B-tree lookups, git bisect, finding square roots, capacity allocation.', te: 'Database lookups, git bisect, square roots మరియు capacity allocation.' },
@@ -571,6 +606,13 @@ string sub = s.substr(1, 3); // "ell"`,
         content: {
           en: 'In C++, `res = res + ch` inside a loop creates a new string copy each time (O(n²)). Always use `res += ch` or `res.push_back(ch)` which mutates in-place in O(1) amortized.',
           te: 'Loop లో `res = res + ch` రాస్తే ప్రతిసారి కొత్త copy తయారై O(n²) అవుతుంది. ఎప్పుడూ `res += ch` లేదా `res.push_back(ch)` వాడండి.',
+        },
+      },
+      {
+        title: { en: 'Expand Around Center & String Tokenization', te: 'Expand Around Center & String Tokenization' },
+        content: {
+          en: 'To find the Longest Palindromic Substring in O(n²) time and O(1) space, treat each index `i` (odd length) and gap `(i, i+1)` (even length) as a center and expand outward while `s[l] == s[r]`. For splitting space-separated words in C++, `stringstream ss(s); while (ss >> word)` skips extra spaces cleanly.',
+          te: 'Longest Palindromic Substring కోసం ప్రతి అక్షరాన్ని కేంద్రంగా తీసుకుని రెండు వైపులా విస్తరించడం (Expand Around Center) O(1) space లో పనిచేస్తుంది.',
         },
       },
     ],
@@ -691,6 +733,27 @@ string sub = s.substr(1, 3); // "ell"`,
         content: {
           en: 'Circular Singly LL connects `tail->next = head` (used in round-robin scheduling). Circular Doubly LL connects `head->prev = tail` and `tail->next = head`. Sort LL uses Merge Sort (find mid via slow/fast, split, merge in O(n log n) time and O(log n) stack). Flatten LL merges `bottom` sorted sublists using 2-way merge.',
           te: 'Circular LL లో చివరి node తిరిగి `head` ను సూచిస్తుంది. Linked List ను O(n log n) లో sort చేయడానికి Merge Sort వాడతాము.',
+        },
+      },
+      {
+        title: { en: 'Insertion, Deletion & Searching in Singly & Doubly LL', te: 'Singly & Doubly LL లో Insertion, Deletion & Searching' },
+        content: {
+          en: 'Insertion at Head: `newNode->next = head; head = newNode` in O(1). Insertion at Tail or k-th position: traverse to `(k-1)`-th node in O(n) and rewire `newNode->next = prev->next; prev->next = newNode`. Deletion at Head: `temp = head; head = head->next; delete temp` in O(1). In Doubly LL, deleting a known node `cur` takes O(1) by wiring `cur->prev->next = cur->next` and `cur->next->prev = cur->prev`. Searching takes O(n) linear traversal.',
+          te: 'Head వద్ద insertion/deletion O(1) లో జరుగుతాయి. మధ్యలో లేదా చివరలో చేయడానికి O(n) traversal అవసరం. Doubly LL లో node pointer తెలిస్తే O(1) లో delete చేయవచ్చు.',
+        },
+      },
+      {
+        title: { en: 'Recursive Reversal, Cycle Removal & Intersection of Two LLs', te: 'Recursive Reversal, Cycle తొలగింపు & Intersection' },
+        content: {
+          en: 'Recursive Reversal: `newHead = reverse(head->next); head->next->next = head; head->next = nullptr;` in O(n) time and O(n) stack. Cycle Removal: detect meeting point with slow/fast, reset `slow = head`, advance both 1 step to find cycle start `S`, then walk around cycle to find the node whose `next == S` and set it to `nullptr`. Intersection of Two LLs: advance `p1` and `p2`; when one hits `nullptr`, redirect it to the other list’s `head`—they meet at the intersection in O(n+m) time and O(1) space.',
+          te: 'Recursive reversal లో `head->next->next = head` ద్వారా links ను వెనుక నుండి తిప్పుతాము. రెండు LLs కలిసే node ను O(n+m) time, O(1) space లో two-pointer redirection ద్వారా కనుగొనవచ్చు.',
+        },
+      },
+      {
+        title: { en: 'Clone LL with Random Pointer & LRU Cache Fundamentals', te: 'Clone LL with Random Pointer & LRU Cache' },
+        content: {
+          en: 'To clone a LL where each node has `next` and `random` pointers in O(1) extra space: (1) interleave copied nodes `A -> A\' -> B -> B\'`, (2) set `A\'->random = A->random->next`, (3) separate original and cloned lists. LRU Cache pairs a Doubly Linked List (O(1) move-to-front & tail eviction) with an `unordered_map<key, Node*>` (O(1) lookup).',
+          te: 'Random pointer ఉన్న LL ను O(1) space లో copy చేయడానికి interleaved nodes పద్ధతి వాడతారు. LRU Cache లో Doubly LL + HashMap కలిసి O(1) get/put ఇస్తాయి.',
         },
       },
     ],

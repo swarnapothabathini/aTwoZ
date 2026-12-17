@@ -200,6 +200,13 @@ int singleNumber(const vector<int>& nums) {
           te: '`mask` ను `0` నుండి `(1 << n) - 1` వరకు తిప్పి, `(mask >> i) & 1` నిజమైతే `arr[i]` ను తీసుకుంటాము.',
         },
       },
+      {
+        title: { en: 'XOR from 1 to N in O(1) & Submask Enumeration', te: '1 నుండి N వరకు XOR (O(1)) & Submask Enumeration' },
+        content: {
+          en: '`XOR(1..N)` repeats in a 4-cycle: `N%4==1 -> 1`, `N%4==2 -> N+1`, `N%4==3 -> 0`, `N%4==0 -> N`. Thus `XOR(L..R) = XOR(1..R) ^ XOR(1..L-1)`. To iterate all submasks of `mask`, use `for (int s = mask; s > 0; s = (s - 1) & mask)` which runs in O(3^n) total across all masks.',
+          te: '1 నుండి N వరకు XOR విలువ `N % 4` ఆధారంగా O(1) లో లభిస్తుంది. `XOR(L..R) = XOR(1..R) ^ XOR(1..L-1)`.',
+        },
+      },
     ],
     applications: [
       { en: 'Bitmask DP, Unix file permissions (rwx), network subnet masks, Bit Tries.', te: 'Bitmask DP, file permissions, subnet masks, Bit Tries.' },
@@ -422,6 +429,13 @@ for (int right = 0; right < n; right++) {
           te: 'Negative numbers ఉన్నప్పుడు array sum పెరగడం/తగ్గడం క్రమబద్ధంగా ఉండదు కాబట్టి Prefix Sum + HashMap వాడాలి.',
         },
       },
+      {
+        title: { en: 'At-Most-K Decomposition & Two-Pointer Archetypes', te: 'At-Most-K సూత్రం & Two-Pointer రకాలు' },
+        content: {
+          en: 'Counting subarrays with EXACTLY K distinct elements (or exact sum K on binary arrays) is non-monotonic directly, so compute `atMost(K) - atMost(K - 1)` in O(n)! Two Pointers appear in two forms: (1) Opposite-ends (`l=0, r=n-1`) for sorted pairs/palindromes/containers, and (2) Same-direction (`slow, fast`) for in-place deduplication & cycle detection.',
+          te: 'ఖచ్చితంగా K distinct elements ఉన్న subarrays కోసం `atMost(K) - atMost(K - 1)` సూత్రం O(n) లో పనిచేస్తుంది.',
+        },
+      },
     ],
     applications: [
       { en: 'Network packet rate limiting, substring matching, DNA motif finding.', te: 'Rate limiting, substring matching, streaming analytics.' },
@@ -520,6 +534,13 @@ priority_queue<int, vector<int>, greater<int>> minHeap;`,
         content: {
           en: 'Keep a Max-Heap for the smaller half and a Min-Heap for the larger half, balanced so sizes differ by at most 1. Median is either the larger heap’s top or the average of both tops.',
           te: 'చిన్న సగం కోసం Max-Heap, పెద్ద సగం కోసం Min-Heap ఉంచి రెండింటి size సమానంగా ఉండేలా సర్దితే median O(1) లో లభిస్తుంది.',
+        },
+      },
+      {
+        title: { en: 'Why Bottom-Up Heapify is O(n) & Custom Comparators', te: 'Bottom-Up Heapify O(n) ఎందుకు? & Custom Comparators' },
+        content: {
+          en: 'Half the nodes in a heap are leaves (height 0), a quarter have height 1, and only 1 node has height log n. Summing `n/2^(h+1) * h` converges to `<= 2n` = O(n). For custom structs in `priority_queue<T, vector<T>, Cmp>`, remember `Cmp::operator()(a, b)` returning `true` puts `b` on top (opposite of `std::sort`!).',
+          te: 'Heap లో సగం nodes leaves (height 0) ఉంటాయి కాబట్టి bottom-up buildHeap O(n) మాత్రమే తీసుకుంటుంది.',
         },
       },
     ],
@@ -626,6 +647,13 @@ priority_queue<int, vector<int>, greater<int>> minHeap;`,
         content: {
           en: 'Fractional Knapsack is Greedy (you can take fractions of items), whereas 0/1 Knapsack requires DP because taking the highest ratio item might block a better combination of whole items.',
           te: 'Fractional Knapsack Greedy తో అవుతుంది, కానీ 0/1 Knapsack కు DP అవసరం ఎందుకంటే ఒక వస్తువును పూర్తిగా తీసుకోవడం వల్ల వేరే మంచి కలయిక ఆగిపోవచ్చు.',
+        },
+      },
+      {
+        title: { en: 'Huffman Coding, Job Sequencing & Exchange Arguments', te: 'Huffman Coding, Job Sequencing & Proof Techniques' },
+        content: {
+          en: 'Huffman Coding builds an optimal prefix-free compression tree in O(n log n) by repeatedly merging the two lowest-frequency nodes via a Min-Heap. Job Sequencing with Deadlines sorts jobs by descending profit and places each in the latest free slot <= deadline. Greedy correctness is proven via Exchange Argument (swapping any optimal choice with the greedy choice never worsens the answer) or Stays-Ahead induction.',
+          te: 'Huffman Coding Min-Heap తో తక్కువ frequency nodes ను కలుపుతూ O(n log n) లో optimal code నిర్మిస్తుంది. Greedy సరైనదా కాదా అని Exchange Argument ద్వారా నిరూపిస్తారు.',
         },
       },
     ],
