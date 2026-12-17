@@ -196,4 +196,249 @@ export const LEETCODE_EXTRA_PROBLEMS: Problem[] = [
     },
     relatedProblemIds: ['a2z-3-3'],
   },
+  {
+    id: 'lc-2',
+    order: 2,
+    title: '3Sum (All Unique Triplets Summing to Zero)',
+    topicId: 'arrays',
+    subtopic: 'Two Pointers',
+    track: 'leetcode-extra',
+    difficulty: 'Medium',
+    source: 'LeetCode',
+    sourceUrl: 'https://leetcode.com/problems/3sum/',
+    tags: ['Arrays', 'Two Pointers', 'Sorting'],
+    interviewBadge: 'Frequently asked pattern',
+    prerequisites: ['arrays', 'sorting'],
+    statement: {
+      summary: {
+        en: 'Given an integer array `nums`, return all unique triplets `[nums[i], nums[j], nums[k]]` such that `i != j`, `i != k`, `j != k`, and `nums[i] + nums[j] + nums[k] == 0`.',
+        te: 'పూర్ణాంకాల array `nums` ఇచ్చినప్పుడు, మొత్తం `0` అయ్యేలా ఉండే అన్ని unique త్రికోణాలను (triplets) కనుగొనండి.',
+      },
+      given: { en: 'Integer array nums.', te: 'Array nums.' },
+      find: { en: 'List of unique triplets summing to 0.', te: 'మొత్తం 0 అయ్యే unique triplets.' },
+      inputFormat: 'nums = [-1, 0, 1, 2, -1, -4]',
+      outputFormat: '[[-1, -1, 2], [-1, 0, 1]]',
+      constraints: ['3 <= nums.length <= 3000', '-10^5 <= nums[i] <= 10^5'],
+      examples: [
+        {
+          input: 'nums = [-1, 0, 1, 2, -1, -4]',
+          output: '[[-1, -1, 2], [-1, 0, 1]]',
+          explanation: { en: 'Sorted: [-4, -1, -1, 0, 1, 2]. Two unique triplets sum to 0.', te: 'Sort చేసిన తర్వాత రెండు unique triplets 0 ఇస్తాయి.' },
+        },
+      ],
+    },
+    approaches: {
+      brute: {
+        intuition: { en: 'Check all triplets `(i, j, k)` and store sorted triplets in a set to deduplicate.', te: 'అన్ని triplets ను పరీక్షించి set లో store చేయండి.' },
+        logic: { en: '3 nested loops + set.', te: '3 nested loops + set.' },
+        algorithm: ['For i, j, k: if sum==0 insert sorted triplet into set'],
+        cppCode: `vector<vector<int>> threeSumBrute(vector<int>& nums) {
+    set<vector<int>> st;
+    int n = nums.size();
+    for (int i = 0; i < n; i++)
+        for (int j = i + 1; j < n; j++)
+            for (int k = j + 1; k < n; k++)
+                if (nums[i] + nums[j] + nums[k] == 0) {
+                    vector<int> t = {nums[i], nums[j], nums[k]};
+                    sort(t.begin(), t.end());
+                    st.insert(t);
+                }
+    return {st.begin(), st.end()};
+}`,
+        codeByLang: {
+          cpp: `vector<vector<int>> threeSumBrute(vector<int>& nums) {
+    set<vector<int>> st;
+    int n = nums.size();
+    for (int i = 0; i < n; i++)
+        for (int j = i + 1; j < n; j++)
+            for (int k = j + 1; k < n; k++)
+                if (nums[i] + nums[j] + nums[k] == 0) {
+                    vector<int> t = {nums[i], nums[j], nums[k]};
+                    sort(t.begin(), t.end());
+                    st.insert(t);
+                }
+    return {st.begin(), st.end()};
+}`,
+          java: `List<List<Integer>> threeSumBrute(int[] nums) {
+    Set<List<Integer>> st = new HashSet<>();
+    int n = nums.length;
+    for (int i = 0; i < n; i++)
+        for (int j = i + 1; j < n; j++)
+            for (int k = j + 1; k < n; k++)
+                if (nums[i] + nums[j] + nums[k] == 0) {
+                    List<Integer> t = Arrays.asList(nums[i], nums[j], nums[k]);
+                    Collections.sort(t);
+                    st.add(t);
+                }
+    return new ArrayList<>(st);
+}`,
+          python: `def three_sum_brute(nums: list[int]) -> list[list[int]]:
+    st = set()
+    n = len(nums)
+    for i in range(n):
+        for j in range(i + 1, n):
+            for k in range(j + 1, n):
+                if nums[i] + nums[j] + nums[k] == 0:
+                    st.add(tuple(sorted([nums[i], nums[j], nums[k]])))
+    return [list(t) for t in st]`,
+          javascript: `function threeSumBrute(nums) {
+  const st = new Set();
+  for (let i = 0; i < nums.length; i++)
+    for (let j = i + 1; j < nums.length; j++)
+      for (let k = j + 1; k < nums.length; k++)
+        if (nums[i] + nums[j] + nums[k] === 0) {
+          st.add(JSON.stringify([nums[i], nums[j], nums[k]].sort((a, b) => a - b)));
+        }
+  return [...st].map((s) => JSON.parse(s));
+}`,
+        },
+        timeComplexity: 'O(n³ log M)',
+        spaceComplexity: 'O(M)',
+        limitations: { en: 'Cubic time TLEs for n = 3000.', te: 'O(n³) సమయం TLE ఇస్తుంది.' },
+      },
+      betterNote: {
+        en: 'Sorting first allows Two Pointers to find pairs in O(n) per fixed `i`, yielding O(n²) time and O(1) auxiliary space.',
+        te: 'ముందుగా sort చేస్తే ప్రతి `i` కు Two Pointers తో O(n) లో జతలను కనుగొనవచ్చు (మొత్తం O(n²)).',
+      },
+      optimal: {
+        intuition: { en: 'Sort `nums`. Fix `i` and run Two Pointers (`l = i+1, r = n-1`) while skipping duplicate values for `i`, `l`, and `r`.', te: '`nums` ను sort చేసి `i` ని స్థిరంగా ఉంచి, `l = i+1`, `r = n-1` లతో duplicate విలువలను దాటుతూ వెతకండి.' },
+        logic: { en: 'If `sum == 0`, record triplet and advance `l++`, `r--` past duplicates.', te: '`sum == 0` అయితే triplet సేవ్ చేసి duplicates ను దాటి `l++`, `r--` చేయండి.' },
+        algorithm: ['sort(nums)', 'For i=0..n-3: skip duplicate i; two-pointer l=i+1, r=n-1'],
+        cppCode: `vector<vector<int>> threeSum(vector<int>& nums) {
+    sort(nums.begin(), nums.end());
+    vector<vector<int>> ans;
+    int n = nums.size();
+    for (int i = 0; i < n - 2; i++) {
+        if (i > 0 && nums[i] == nums[i - 1]) continue;
+        int l = i + 1, r = n - 1;
+        while (l < r) {
+            int s = nums[i] + nums[l] + nums[r];
+            if (s < 0) l++;
+            else if (s > 0) r--;
+            else {
+                ans.push_back({nums[i], nums[l], nums[r]});
+                while (l < r && nums[l] == nums[l + 1]) l++;
+                while (l < r && nums[r] == nums[r - 1]) r--;
+                l++; r--;
+            }
+        }
+    }
+    return ans;
+}`,
+        codeByLang: {
+          cpp: `vector<vector<int>> threeSum(vector<int>& nums) {
+    sort(nums.begin(), nums.end());
+    vector<vector<int>> ans;
+    int n = nums.size();
+    for (int i = 0; i < n - 2; i++) {
+        if (i > 0 && nums[i] == nums[i - 1]) continue;
+        int l = i + 1, r = n - 1;
+        while (l < r) {
+            int s = nums[i] + nums[l] + nums[r];
+            if (s < 0) l++;
+            else if (s > 0) r--;
+            else {
+                ans.push_back({nums[i], nums[l], nums[r]});
+                while (l < r && nums[l] == nums[l + 1]) l++;
+                while (l < r && nums[r] == nums[r - 1]) r--;
+                l++; r--;
+            }
+        }
+    }
+    return ans;
+}`,
+          java: `public List<List<Integer>> threeSum(int[] nums) {
+    Arrays.sort(nums);
+    List<List<Integer>> ans = new ArrayList<>();
+    int n = nums.length;
+    for (int i = 0; i < n - 2; i++) {
+        if (i > 0 && nums[i] == nums[i - 1]) continue;
+        int l = i + 1, r = n - 1;
+        while (l < r) {
+            int s = nums[i] + nums[l] + nums[r];
+            if (s < 0) l++;
+            else if (s > 0) r--;
+            else {
+                ans.add(Arrays.asList(nums[i], nums[l], nums[r]));
+                while (l < r && nums[l] == nums[l + 1]) l++;
+                while (l < r && nums[r] == nums[r - 1]) r--;
+                l++; r--;
+            }
+        }
+    }
+    return ans;
+}`,
+          python: `def threeSum(nums: list[int]) -> list[list[int]]:
+    nums.sort()
+    ans = []
+    n = len(nums)
+    for i in range(n - 2):
+        if i > 0 and nums[i] == nums[i - 1]:
+            continue
+        l, r = i + 1, n - 1
+        while l < r:
+            s = nums[i] + nums[l] + nums[r]
+            if s < 0:
+                l += 1
+            elif s > 0:
+                r -= 1
+            else:
+                ans.append([nums[i], nums[l], nums[r]])
+                while l < r and nums[l] == nums[l + 1]: l += 1
+                while l < r and nums[r] == nums[r - 1]: r -= 1
+                l += 1; r -= 1
+    return ans`,
+          javascript: `function threeSum(nums) {
+  nums.sort((a, b) => a - b);
+  const ans = [], n = nums.length;
+  for (let i = 0; i < n - 2; i++) {
+    if (i > 0 && nums[i] === nums[i - 1]) continue;
+    let l = i + 1, r = n - 1;
+    while (l < r) {
+      const s = nums[i] + nums[l] + nums[r];
+      if (s < 0) l++;
+      else if (s > 0) r--;
+      else {
+        ans.push([nums[i], nums[l], nums[r]]);
+        while (l < r && nums[l] === nums[l + 1]) l++;
+        while (l < r && nums[r] === nums[r - 1]) r--;
+        l++; r--;
+      }
+    }
+  }
+  return ans;
+}`,
+        },
+        timeComplexity: 'O(n²)',
+        spaceComplexity: 'O(1) auxiliary',
+        correctnessProof: { en: 'Sorting orders elements so Two Pointers exhaustively finds all pairs for each fixed `i`, while duplicate-skipping guarantees uniqueness.', te: 'Sort చేయడం వల్ల Two Pointers అన్ని జతలను కనుగొంటుంది మరియు duplicates ను నివారిస్తుంది.' },
+      },
+    },
+    codeExplanation: [
+      { line: 'if (i > 0 && nums[i] == nums[i - 1]) continue;', explanation: { en: 'Prevents duplicate triplets starting with the same first number.', te: 'ఒకే మొదటి సంఖ్యతో మొదలయ్యే duplicate triplets రాకుండా ఆపుతుంది.' } },
+    ],
+    dryRun: {
+      input: 'sorted = [-4, -1, -1, 0, 1, 2]',
+      headers: ['i', 'l', 'r', 'sum', 'Action'],
+      rows: [
+        ['1 (-1)', '2 (-1)', '5 (2)', '0', 'Add [-1,-1,2], l=3, r=4'],
+        ['1 (-1)', '3 (0)', '4 (1)', '0', 'Add [-1,0,1], l=4, r=3 (stop)'],
+      ],
+      summary: { en: 'Finds [[-1,-1,2], [-1,0,1]].', te: '[[-1,-1,2], [-1,0,1]] లభిస్తాయి.' },
+    },
+    complexity: {
+      time: 'O(n²)',
+      timeReason: { en: 'O(n log n) sort + O(n²) two-pointer outer/inner loops.', te: 'Sorting O(n log n) + Two Pointers O(n²).' },
+      space: 'O(1) auxiliary',
+      spaceReason: { en: 'No extra hash set needed.', te: 'అదనపు hash set అవసరం లేదు.' },
+    },
+    interviewPrep: {
+      edgeCases: [{ en: 'All zeros `[0, 0, 0, 0]` → `[[0, 0, 0]]`.', te: 'అన్నీ సున్నాలు ఉన్నప్పుడు `[[0, 0, 0]]`.' }],
+      commonMistakes: [{ en: 'Not skipping duplicate `nums[l]` and `nums[r]` after finding a match.', te: 'సరిపోలిన తర్వాత `nums[l]`, `nums[r]` duplicates ను దాటకపోవడం.' }],
+      observations: [{ en: 'Early break if `nums[i] > 0` since sorted remaining elements are all positive.', te: '`nums[i] > 0` అయితే loop ఆపేయవచ్చు.' }],
+      relatedPatterns: ['Two Sum', '4Sum', '3Sum Closest'],
+      followUps: [{ en: 'How to solve 4Sum? Fix two pointers `i, j` and run Two Pointers in O(n³).', te: '4Sum ను O(n³) లో ఎలా చేయాలి?' }],
+    },
+    relatedProblemIds: ['a2z-3-2'],
+  },
 ];

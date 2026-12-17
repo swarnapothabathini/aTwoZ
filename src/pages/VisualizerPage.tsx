@@ -35,12 +35,44 @@ export const VisualizerPage: React.FC = () => {
   const [stepIdx, setStepIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [speedMs, setSpeedMs] = useState(750);
+  const [arrayInput, setArrayInput] = useState('14, 7, 23, 42, 8, 19');
+  const [targetInput, setTargetInput] = useState('23');
+  const [appliedArray, setAppliedArray] = useState<number[] | undefined>(undefined);
+  const [appliedTarget, setAppliedTarget] = useState<number>(23);
 
   useEffect(() => {
     document.title = 'Interactive DSA Visualizer — DSA MASTERY';
   }, []);
 
-  const frames = useMemo(() => generateSteps(algo, 23), [algo]);
+  const supportsCustomArray = [
+    'array-ops',
+    'linear-search',
+    'binary-search',
+    'bubble-sort',
+    'selection-sort',
+    'insertion-sort',
+    'merge-sort',
+    'quick-sort',
+  ].includes(algo);
+  const supportsTarget = algo === 'linear-search' || algo === 'binary-search';
+
+  const frames = useMemo(
+    () => generateSteps(algo, appliedTarget, appliedArray),
+    [algo, appliedTarget, appliedArray]
+  );
+
+  const handleApplyCustom = () => {
+    const parsed = arrayInput
+      .split(',')
+      .map((s) => Number(s.trim()))
+      .filter((n) => Number.isFinite(n))
+      .slice(0, 12);
+    if (parsed.length >= 2) setAppliedArray(parsed);
+    const t = Number(targetInput.trim());
+    if (Number.isFinite(t)) setAppliedTarget(t);
+    setStepIdx(0);
+    setPlaying(false);
+  };
   const frame = frames[Math.min(stepIdx, frames.length - 1)];
 
   useEffect(() => {
@@ -89,6 +121,46 @@ export const VisualizerPage: React.FC = () => {
             </button>
           ))}
         </div>
+
+        {supportsCustomArray && (
+          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4 dark:border-slate-800">
+            <label className="text-xs font-semibold text-slate-500">Custom Array:</label>
+            <input
+              type="text"
+              value={arrayInput}
+              onChange={(e) => setArrayInput(e.target.value)}
+              placeholder="e.g. 14, 7, 23, 42, 8"
+              className="w-56 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-mono text-xs dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+            />
+            {supportsTarget && (
+              <>
+                <label className="text-xs font-semibold text-slate-500">Target:</label>
+                <input
+                  type="number"
+                  value={targetInput}
+                  onChange={(e) => setTargetInput(e.target.value)}
+                  className="w-20 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-mono text-xs dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                />
+              </>
+            )}
+            <button
+              type="button"
+              onClick={handleApplyCustom}
+              className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-white dark:text-slate-900"
+            >
+              Apply Input
+            </button>
+            {appliedArray && (
+              <button
+                type="button"
+                onClick={() => { setAppliedArray(undefined); setStepIdx(0); setPlaying(false); }}
+                className="text-xs text-slate-500 hover:underline"
+              >
+                Use Default
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Stage */}

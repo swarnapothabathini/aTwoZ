@@ -73,6 +73,35 @@ export const STRIVER_STEPS_5_TO_10: Problem[] = [
     s.resize(idx);
     return s;
 }`,
+        codeByLang: {
+          cpp: `string reverseWords(string s) {
+    reverse(s.begin(), s.end());
+    int n = s.size(), idx = 0;
+    for (int i = 0; i < n; i++) {
+        if (s[i] == ' ') continue;
+        if (idx != 0) s[idx++] = ' ';
+        int start = idx;
+        while (i < n && s[i] != ' ') s[idx++] = s[i++];
+        reverse(s.begin() + start, s.begin() + idx);
+    }
+    s.resize(idx);
+    return s;
+}`,
+          java: `public String reverseWords(String s) {
+    String[] parts = s.trim().split("\\\\s+");
+    StringBuilder sb = new StringBuilder();
+    for (int i = parts.length - 1; i >= 0; i--) {
+        sb.append(parts[i]);
+        if (i > 0) sb.append(" ");
+    }
+    return sb.toString();
+}`,
+          python: `def reverseWords(s: str) -> str:
+    return " ".join(reversed(s.split()))`,
+          javascript: `function reverseWords(s) {
+  return s.trim().split(/\\s+/).reverse().join(' ');
+}`,
+        },
         timeComplexity: 'O(n)',
         spaceComplexity: 'O(1)',
         correctnessProof: { en: 'Double reversal restores character order inside each word while reversing word order globally.', te: 'రెండుసార్లు reverse చేయడం వల్ల పదాల క్రమం మారి, పదంలోని అక్షరాలు సరిగ్గా ఉంటాయి.' },
@@ -172,6 +201,39 @@ export const STRIVER_STEPS_5_TO_10: Problem[] = [
     }
     return slow;
 }`,
+        codeByLang: {
+          cpp: `ListNode* middleNode(ListNode* head) {
+    ListNode* slow = head;
+    ListNode* fast = head;
+    while (fast != nullptr && fast->next != nullptr) {
+        slow = slow->next;
+        fast = fast->next->next;
+    }
+    return slow;
+}`,
+          java: `public ListNode middleNode(ListNode head) {
+    ListNode slow = head, fast = head;
+    while (fast != null && fast.next != null) {
+        slow = slow.next;
+        fast = fast.next.next;
+    }
+    return slow;
+}`,
+          python: `def middleNode(head):
+    slow = fast = head
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+    return slow`,
+          javascript: `function middleNode(head) {
+  let slow = head, fast = head;
+  while (fast !== null && fast.next !== null) {
+    slow = slow.next;
+    fast = fast.next.next;
+  }
+  return slow;
+}`,
+        },
         timeComplexity: 'O(n)',
         spaceComplexity: 'O(1)',
         correctnessProof: { en: 'After k steps, fast is at index 2k and slow is at index k. When 2k >= n-1, k = floor(n/2).', te: 'k దశల తర్వాత fast 2k వద్ద, slow k వద్ద ఉంటుంది.' },
@@ -281,6 +343,61 @@ vector<vector<int>> subsets(vector<int>& nums) {
     dfs(0, nums, curr, ans);
     return ans;
 }`,
+        codeByLang: {
+          cpp: `void dfs(int i, vector<int>& nums, vector<int>& curr, vector<vector<int>>& ans) {
+    if (i == (int)nums.size()) {
+        ans.push_back(curr);
+        return;
+    }
+    curr.push_back(nums[i]);
+    dfs(i + 1, nums, curr, ans);
+    curr.pop_back();
+    dfs(i + 1, nums, curr, ans);
+}
+
+vector<vector<int>> subsets(vector<int>& nums) {
+    vector<vector<int>> ans;
+    vector<int> curr;
+    dfs(0, nums, curr, ans);
+    return ans;
+}`,
+          java: `public List<List<Integer>> subsets(int[] nums) {
+    List<List<Integer>> ans = new ArrayList<>();
+    dfs(0, nums, new ArrayList<>(), ans);
+    return ans;
+}
+private void dfs(int i, int[] nums, List<Integer> curr, List<List<Integer>> ans) {
+    if (i == nums.length) { ans.add(new ArrayList<>(curr)); return; }
+    curr.add(nums[i]);
+    dfs(i + 1, nums, curr, ans);
+    curr.remove(curr.size() - 1);
+    dfs(i + 1, nums, curr, ans);
+}`,
+          python: `def subsets(nums: list[int]) -> list[list[int]]:
+    ans, curr = [], []
+    def dfs(i: int) -> None:
+        if i == len(nums):
+            ans.append(curr[:])
+            return
+        curr.append(nums[i])
+        dfs(i + 1)
+        curr.pop()
+        dfs(i + 1)
+    dfs(0)
+    return ans`,
+          javascript: `function subsets(nums) {
+  const ans = [], curr = [];
+  function dfs(i) {
+    if (i === nums.length) { ans.push([...curr]); return; }
+    curr.push(nums[i]);
+    dfs(i + 1);
+    curr.pop();
+    dfs(i + 1);
+  }
+  dfs(0);
+  return ans;
+}`,
+        },
         timeComplexity: 'O(n · 2^n)',
         spaceComplexity: 'O(n) auxiliary stack',
         correctnessProof: { en: 'Binary decision tree of depth n has 2^n leaves corresponding 1-to-1 with all subsets.', te: 'n లోతు గల binary tree లో 2^n leaves ఉంటాయి.' },
@@ -374,6 +491,28 @@ vector<vector<int>> subsets(vector<int>& nums) {
     for (int x : nums) ans ^= x;
     return ans;
 }`,
+        codeByLang: {
+          cpp: `int singleNumber(vector<int>& nums) {
+    int ans = 0;
+    for (int x : nums) ans ^= x;
+    return ans;
+}`,
+          java: `public int singleNumber(int[] nums) {
+    int ans = 0;
+    for (int x : nums) ans ^= x;
+    return ans;
+}`,
+          python: `def singleNumber(nums: list[int]) -> int:
+    ans = 0
+    for x in nums:
+        ans ^= x
+    return ans`,
+          javascript: `function singleNumber(nums) {
+  let ans = 0;
+  for (const x of nums) ans ^= x;
+  return ans;
+}`,
+        },
         timeComplexity: 'O(n)',
         spaceComplexity: 'O(1)',
         correctnessProof: { en: 'XOR is commutative and associative, so pairs reorder next to each other and cancel to 0.', te: 'XOR క్రమంపై ఆధారపడదు కాబట్టి జతలు 0 అయిపోతాయి.' },
@@ -483,6 +622,58 @@ vector<vector<int>> subsets(vector<int>& nums) {
     }
     return st.empty();
 }`,
+        codeByLang: {
+          cpp: `bool isValid(string s) {
+    stack<char> st;
+    for (char c : s) {
+        if (c == '(' || c == '{' || c == '[') {
+            st.push(c);
+        } else {
+            if (st.empty()) return false;
+            char top = st.top();
+            if ((c == ')' && top != '(') ||
+                (c == '}' && top != '{') ||
+                (c == ']' && top != '[')) return false;
+            st.pop();
+        }
+    }
+    return st.empty();
+}`,
+          java: `public boolean isValid(String s) {
+    Deque<Character> st = new ArrayDeque<>();
+    for (char c : s.toCharArray()) {
+        if (c == '(' || c == '{' || c == '[') st.push(c);
+        else {
+            if (st.isEmpty()) return false;
+            char t = st.pop();
+            if ((c == ')' && t != '(') || (c == '}' && t != '{') || (c == ']' && t != '[')) return false;
+        }
+    }
+    return st.isEmpty();
+}`,
+          python: `def isValid(s: str) -> bool:
+    st = []
+    match = {')': '(', '}': '{', ']': '['}
+    for c in s:
+        if c in '({[':
+            st.append(c)
+        else:
+            if not st or st[-1] != match[c]:
+                return False
+            st.pop()
+    return len(st) == 0`,
+          javascript: `function isValid(s) {
+  const st = [];
+  const match = { ')': '(', '}': '{', ']': '[' };
+  for (const c of s) {
+    if (c === '(' || c === '{' || c === '[') st.push(c);
+    else {
+      if (st.length === 0 || st.pop() !== match[c]) return false;
+    }
+  }
+  return st.length === 0;
+}`,
+        },
         timeComplexity: 'O(n)',
         spaceComplexity: 'O(n)',
         correctnessProof: { en: 'Stack invariant maintains unmatched opening brackets in nesting order.', te: 'Stack ఎల్లప్పుడూ తెరిచి ఉన్న brackets ను క్రమంలో ఉంచుతుంది.' },
@@ -605,6 +796,55 @@ vector<vector<int>> subsets(vector<int>& nums) {
     }
     return best;
 }`,
+        codeByLang: {
+          cpp: `int lengthOfLongestSubstring(string s) {
+    vector<int> lastIdx(256, -1);
+    int left = 0, best = 0;
+    for (int r = 0; r < (int)s.size(); r++) {
+        unsigned char c = s[r];
+        if (lastIdx[c] >= left) {
+            left = lastIdx[c] + 1;
+        }
+        lastIdx[c] = r;
+        best = max(best, r - left + 1);
+    }
+    return best;
+}`,
+          java: `public int lengthOfLongestSubstring(String s) {
+    int[] lastIdx = new int[256];
+    Arrays.fill(lastIdx, -1);
+    int left = 0, best = 0;
+    for (int r = 0; r < s.length(); r++) {
+        char c = s.charAt(r);
+        if (lastIdx[c] >= left) left = lastIdx[c] + 1;
+        lastIdx[c] = r;
+        best = Math.max(best, r - left + 1);
+    }
+    return best;
+}`,
+          python: `def lengthOfLongestSubstring(s: str) -> int:
+    last_idx = {}
+    left = best = 0
+    for r, c in enumerate(s):
+        if c in last_idx and last_idx[c] >= left:
+            left = last_idx[c] + 1
+        last_idx[c] = r
+        best = max(best, r - left + 1)
+    return best`,
+          javascript: `function lengthOfLongestSubstring(s) {
+  const lastIdx = new Map();
+  let left = 0, best = 0;
+  for (let r = 0; r < s.length; r++) {
+    const c = s[r];
+    if (lastIdx.has(c) && lastIdx.get(c) >= left) {
+      left = lastIdx.get(c) + 1;
+    }
+    lastIdx.set(c, r);
+    best = Math.max(best, r - left + 1);
+  }
+  return best;
+}`,
+        },
         timeComplexity: 'O(n)',
         spaceComplexity: 'O(1)',
         correctnessProof: { en: 'Window `[left, r]` always contains distinct characters and `left` is the smallest valid start for `r`.', te: '`[left, r]` మధ్య ఎప్పుడూ వేర్వేరు అక్షరాలు మాత్రమే ఉంటాయి.' },

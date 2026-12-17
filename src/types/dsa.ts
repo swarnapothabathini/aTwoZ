@@ -197,6 +197,7 @@ export interface Problem {
 export interface ProgressState {
   statuses: Record<string, ProblemStatus>;
   notes: Record<string, string>;
+  bookmarks?: string[];
   recentTopics: string[];
   lastVisitedProblemId: string | null;
   activityDates: string[];

@@ -174,4 +174,200 @@ export const GFG_EXTRA_PROBLEMS: Problem[] = [
     },
     relatedProblemIds: ['lc-1'],
   },
+  {
+    id: 'gfg-2',
+    order: 2,
+    title: 'Leaders in an Array',
+    topicId: 'arrays',
+    subtopic: 'Array Traversal',
+    track: 'gfg-extra',
+    difficulty: 'Easy',
+    source: 'GeeksforGeeks',
+    sourceUrl: 'https://www.geeksforgeeks.org/problems/leaders-in-an-array-1587115620/1',
+    tags: ['Arrays', 'Traversal'],
+    interviewBadge: 'Frequently asked pattern',
+    prerequisites: ['arrays'],
+    statement: {
+      summary: {
+        en: 'An element is a Leader if it is greater than or equal to all elements to its right. Return all leaders in the array in left-to-right order.',
+        te: 'ఒక సంఖ్య తన కుడివైపు ఉన్న అన్ని సంఖ్యల కంటే పెద్దదిగా లేదా సమానంగా ఉంటే దానిని Leader అంటారు. అన్ని Leaders ను కనుగొనండి.',
+      },
+      given: { en: 'Integer array arr of size n.', te: 'Array arr.' },
+      find: { en: 'List of leaders in original order.', te: 'అసలు క్రమంలో Leaders.' },
+      inputFormat: 'arr = [16, 17, 4, 3, 5, 2]',
+      outputFormat: '[17, 5, 2]',
+      constraints: ['1 <= n <= 10^6'],
+      examples: [
+        {
+          input: 'arr = [16, 17, 4, 3, 5, 2]',
+          output: '[17, 5, 2]',
+          explanation: { en: '17 >= all to its right; 5 >= 2; 2 is rightmost.', te: '17, 5, 2 కుడివైపు ఉన్నవాటికంటే పెద్దవి.' },
+        },
+      ],
+    },
+    approaches: {
+      brute: {
+        intuition: { en: 'For each `i`, scan `j = i+1..n-1` to check if any element is strictly greater.', te: 'ప్రతి `i` కు కుడివైపు పెద్ద సంఖ్య ఉందో లేదో చూడండి.' },
+        logic: { en: 'O(n²) nested loop.', te: 'O(n²) సమయం.' },
+        algorithm: ['For i=0..n-1: check all j>i; if none greater, push arr[i]'],
+        cppCode: `vector<int> leadersBrute(vector<int>& arr) {
+    vector<int> ans;
+    int n = arr.size();
+    for (int i = 0; i < n; i++) {
+        bool ok = true;
+        for (int j = i + 1; j < n; j++) {
+            if (arr[j] > arr[i]) { ok = false; break; }
+        }
+        if (ok) ans.push_back(arr[i]);
+    }
+    return ans;
+}`,
+        codeByLang: {
+          cpp: `vector<int> leadersBrute(vector<int>& arr) {
+    vector<int> ans;
+    int n = arr.size();
+    for (int i = 0; i < n; i++) {
+        bool ok = true;
+        for (int j = i + 1; j < n; j++) {
+            if (arr[j] > arr[i]) { ok = false; break; }
+        }
+        if (ok) ans.push_back(arr[i]);
+    }
+    return ans;
+}`,
+          java: `ArrayList<Integer> leadersBrute(int[] arr) {
+    ArrayList<Integer> ans = new ArrayList<>();
+    for (int i = 0; i < arr.length; i++) {
+        boolean ok = true;
+        for (int j = i + 1; j < arr.length; j++) {
+            if (arr[j] > arr[i]) { ok = false; break; }
+        }
+        if (ok) ans.add(arr[i]);
+    }
+    return ans;
+}`,
+          python: `def leaders_brute(arr: list[int]) -> list[int]:
+    ans = []
+    n = len(arr)
+    for i in range(n):
+        if all(arr[i] >= arr[j] for j in range(i + 1, n)):
+            ans.append(arr[i])
+    return ans`,
+          javascript: `function leadersBrute(arr) {
+  const ans = [];
+  for (let i = 0; i < arr.length; i++) {
+    let ok = true;
+    for (let j = i + 1; j < arr.length; j++) {
+      if (arr[j] > arr[i]) { ok = false; break; }
+    }
+    if (ok) ans.push(arr[i]);
+  }
+  return ans;
+}`,
+        },
+        timeComplexity: 'O(n²)',
+        spaceComplexity: 'O(1) auxiliary',
+      },
+      betterNote: {
+        en: 'Scanning right-to-left while tracking `maxRight` solves this in a single O(n) pass.',
+        te: 'కుడి నుండి ఎడమకు `maxRight` ను ఉంచుతూ స్కాన్ చేస్తే O(n) లో పూర్తవుతుంది.',
+      },
+      optimal: {
+        intuition: { en: 'Scan from right to left keeping `maxRight`. Any element `>= maxRight` is a Leader! Reverse at the end.', te: 'కుడి నుండి ఎడమకు వెళ్తూ `maxRight` కంటే `>=` ఉన్న ప్రతి సంఖ్యను సేకరించి చివరగా reverse చేయండి.' },
+        logic: { en: 'Initialize `maxRight = INT_MIN`, loop `i = n-1..0`, then `reverse(ans)`.', te: '`i = n-1` నుండి `0` వరకు వెళ్లి `reverse` చేయండి.' },
+        algorithm: ['maxRight = -INF', 'For i = n-1 down to 0: if arr[i] >= maxRight: ans.push_back(arr[i]); maxRight = arr[i]', 'reverse(ans)'],
+        cppCode: `vector<int> leaders(vector<int>& arr) {
+    vector<int> ans;
+    int maxRight = INT_MIN;
+    for (int i = (int)arr.size() - 1; i >= 0; i--) {
+        if (arr[i] >= maxRight) {
+            ans.push_back(arr[i]);
+            maxRight = arr[i];
+        }
+    }
+    reverse(ans.begin(), ans.end());
+    return ans;
+}`,
+        codeByLang: {
+          cpp: `vector<int> leaders(vector<int>& arr) {
+    vector<int> ans;
+    int maxRight = INT_MIN;
+    for (int i = (int)arr.size() - 1; i >= 0; i--) {
+        if (arr[i] >= maxRight) {
+            ans.push_back(arr[i]);
+            maxRight = arr[i];
+        }
+    }
+    reverse(ans.begin(), ans.end());
+    return ans;
+}`,
+          java: `static ArrayList<Integer> leaders(int[] arr) {
+    ArrayList<Integer> ans = new ArrayList<>();
+    int maxRight = Integer.MIN_VALUE;
+    for (int i = arr.length - 1; i >= 0; i--) {
+        if (arr[i] >= maxRight) {
+            ans.add(arr[i]);
+            maxRight = arr[i];
+        }
+    }
+    Collections.reverse(ans);
+    return ans;
+}`,
+          python: `def leaders(arr: list[int]) -> list[int]:
+    ans = []
+    max_right = float('-inf')
+    for x in reversed(arr):
+        if x >= max_right:
+            ans.append(x)
+            max_right = x
+    ans.reverse()
+    return ans`,
+          javascript: `function leaders(arr) {
+  const ans = [];
+  let maxRight = -Infinity;
+  for (let i = arr.length - 1; i >= 0; i--) {
+    if (arr[i] >= maxRight) {
+      ans.push(arr[i]);
+      maxRight = arr[i];
+    }
+  }
+  return ans.reverse();
+}`,
+        },
+        timeComplexity: 'O(n)',
+        spaceComplexity: 'O(1) auxiliary',
+        correctnessProof: { en: '`maxRight` holds the exact maximum of `arr[i+1..n-1]`, so `arr[i] >= maxRight` iff `arr[i]` is a leader.', te: '`maxRight` లో `arr[i+1..n-1]` గరిష్ట విలువ ఉంటుంది కాబట్టి `arr[i] >= maxRight` ఖచ్చితంగా leader అవుతుంది.' },
+      },
+    },
+    codeExplanation: [
+      { line: 'reverse(ans.begin(), ans.end());', explanation: { en: 'Restores left-to-right order since we collected leaders from right to left.', te: 'కుడి నుండి సేకరించాము కాబట్టి అసలు క్రమం కోసం reverse చేస్తాము.' } },
+    ],
+    dryRun: {
+      input: 'arr = [16, 17, 4, 3, 5, 2]',
+      headers: ['i', 'arr[i]', 'maxRight', 'Leader?'],
+      rows: [
+        ['5', '2', '-inf', 'Yes → maxRight=2'],
+        ['4', '5', '2', 'Yes → maxRight=5'],
+        ['3', '3', '5', 'No'],
+        ['2', '4', '5', 'No'],
+        ['1', '17', '5', 'Yes → maxRight=17'],
+        ['0', '16', '17', 'No'],
+      ],
+      summary: { en: 'Reversed output: [17, 5, 2].', te: 'Reverse తర్వాత: [17, 5, 2].' },
+    },
+    complexity: {
+      time: 'O(n)',
+      timeReason: { en: 'Single reverse pass + reverse of output.', te: 'ఒకే reverse pass.' },
+      space: 'O(1) auxiliary',
+      spaceReason: { en: 'Only `maxRight` variable outside output.', te: 'కేవలం `maxRight` variable.' },
+    },
+    interviewPrep: {
+      edgeCases: [{ en: 'Equal elements (`[5, 5]` → both 5s are leaders under `>=`).', te: 'సమాన విలువలు ఉంటే `>=` ప్రకారం రెండూ leaders అవుతాయి.' }],
+      commonMistakes: [{ en: 'Forgetting to reverse `ans` at the end.', te: 'చివరలో `reverse` చేయడం మర్చిపోవడం.' }],
+      observations: [{ en: 'Suffix-maximum pattern.', te: 'Suffix-maximum pattern.' }],
+      relatedPatterns: ['Next Greater Element', 'Best Time to Buy and Sell Stock'],
+      followUps: [{ en: 'Strict leaders (`>` instead of `>=`)? Just change `>=` to `>`.', te: 'Strict leaders కావాలంటే `>` వాడండి.' }],
+    },
+    relatedProblemIds: ['gfg-1'],
+  },
 ];

@@ -61,6 +61,43 @@ export const STRIVER_STEPS_1_TO_4: Problem[] = [
     }
     return count;
 }`,
+        codeByLang: {
+          cpp: `int countDigits(int n) {
+    if (n == 0) return 1;
+    int count = 0;
+    while (n > 0) {
+        count++;
+        n /= 10;
+    }
+    return count;
+}`,
+          java: `int countDigits(int n) {
+    if (n == 0) return 1;
+    int count = 0;
+    while (n > 0) {
+        count++;
+        n /= 10;
+    }
+    return count;
+}`,
+          python: `def count_digits(n: int) -> int:
+    if n == 0:
+        return 1
+    count = 0
+    while n > 0:
+        count += 1
+        n //= 10
+    return count`,
+          javascript: `function countDigits(n) {
+  if (n === 0) return 1;
+  let count = 0;
+  while (n > 0) {
+    count++;
+    n = Math.floor(n / 10);
+  }
+  return count;
+}`,
+        },
         timeComplexity: 'O(log10(N))',
         spaceComplexity: 'O(1)',
         limitations: {
@@ -87,6 +124,26 @@ int countDigitsOptimal(int n) {
     if (n == 0) return 1;
     return static_cast<int>(std::log10(n)) + 1;
 }`,
+        codeByLang: {
+          cpp: `#include <cmath>
+int countDigitsOptimal(int n) {
+    if (n == 0) return 1;
+    return static_cast<int>(std::log10(n)) + 1;
+}`,
+          java: `int countDigitsOptimal(int n) {
+    if (n == 0) return 1;
+    return (int) Math.log10(n) + 1;
+}`,
+          python: `import math
+def count_digits_optimal(n: int) -> int:
+    if n == 0:
+        return 1
+    return int(math.log10(n)) + 1`,
+          javascript: `function countDigitsOptimal(n) {
+  if (n === 0) return 1;
+  return Math.floor(Math.log10(n)) + 1;
+}`,
+        },
         timeComplexity: 'O(1)',
         spaceComplexity: 'O(1)',
         correctnessProof: {
@@ -172,6 +229,31 @@ int countDigitsOptimal(int n) {
     }
     return 1;
 }`,
+        codeByLang: {
+          cpp: `int gcdBrute(int a, int b) {
+    for (int i = min(a, b); i >= 1; i--) {
+        if (a % i == 0 && b % i == 0) return i;
+    }
+    return 1;
+}`,
+          java: `int gcdBrute(int a, int b) {
+    for (int i = Math.min(a, b); i >= 1; i--) {
+        if (a % i == 0 && b % i == 0) return i;
+    }
+    return 1;
+}`,
+          python: `def gcd_brute(a: int, b: int) -> int:
+    for i in range(min(a, b), 0, -1):
+        if a % i == 0 and b % i == 0:
+            return i
+    return 1`,
+          javascript: `function gcdBrute(a, b) {
+  for (let i = Math.min(a, b); i >= 1; i--) {
+    if (a % i === 0 && b % i === 0) return i;
+  }
+  return 1;
+}`,
+        },
         timeComplexity: 'O(min(a, b))',
         spaceComplexity: 'O(1)',
         limitations: { en: 'Too slow when a and b are up to 10^9.', te: '10^9 వంటి పెద్ద సంఖ్యలకు చాలా నెమ్మదిగా ఉంటుంది.' },
@@ -192,6 +274,36 @@ int countDigitsOptimal(int n) {
     }
     return a;
 }`,
+        codeByLang: {
+          cpp: `int gcdOptimal(int a, int b) {
+    while (b != 0) {
+        int rem = a % b;
+        a = b;
+        b = rem;
+    }
+    return a;
+}`,
+          java: `int gcdOptimal(int a, int b) {
+    while (b != 0) {
+        int rem = a % b;
+        a = b;
+        b = rem;
+    }
+    return a;
+}`,
+          python: `def gcd_optimal(a: int, b: int) -> int:
+    while b != 0:
+        a, b = b, a % b
+    return a`,
+          javascript: `function gcdOptimal(a, b) {
+  while (b !== 0) {
+    const rem = a % b;
+    a = b;
+    b = rem;
+  }
+  return a;
+}`,
+        },
         timeComplexity: 'O(log(min(a, b)))',
         spaceComplexity: 'O(1)',
         correctnessProof: { en: 'Any common divisor of a and b also divides a - k*b = a % b.', te: 'a మరియు b లను భాగించే ప్రతి సంఖ్య a % b ను కూడా భాగిస్తుంది.' },
@@ -271,6 +383,44 @@ int countDigitsOptimal(int n) {
         swap(arr[i], arr[minIdx]);
     }
 }`,
+        codeByLang: {
+          cpp: `void selectionSort(vector<int>& arr) {
+    int n = arr.size();
+    for (int i = 0; i < n - 1; i++) {
+        int minIdx = i;
+        for (int j = i + 1; j < n; j++)
+            if (arr[j] < arr[minIdx]) minIdx = j;
+        swap(arr[i], arr[minIdx]);
+    }
+}`,
+          java: `void selectionSort(int[] arr) {
+    int n = arr.length;
+    for (int i = 0; i < n - 1; i++) {
+        int minIdx = i;
+        for (int j = i + 1; j < n; j++)
+            if (arr[j] < arr[minIdx]) minIdx = j;
+        int tmp = arr[i]; arr[i] = arr[minIdx]; arr[minIdx] = tmp;
+    }
+}`,
+          python: `def selection_sort(arr: list[int]) -> None:
+    n = len(arr)
+    for i in range(n - 1):
+        min_idx = i
+        for j in range(i + 1, n):
+            if arr[j] < arr[min_idx]:
+                min_idx = j
+        arr[i], arr[min_idx] = arr[min_idx], arr[i]`,
+          javascript: `function selectionSort(arr) {
+  const n = arr.length;
+  for (let i = 0; i < n - 1; i++) {
+    let minIdx = i;
+    for (let j = i + 1; j < n; j++) {
+      if (arr[j] < arr[minIdx]) minIdx = j;
+    }
+    [arr[i], arr[minIdx]] = [arr[minIdx], arr[i]];
+  }
+}`,
+        },
         timeComplexity: 'O(n²)',
         spaceComplexity: 'O(1)',
         limitations: { en: 'TLE for N = 10^5.', te: 'N = 10^5 కు TLE వస్తుంది.' },
@@ -302,6 +452,76 @@ void mergeSort(vector<int>& arr, int low, int high) {
     mergeSort(arr, mid + 1, high);
     merge(arr, low, mid, high);
 }`,
+        codeByLang: {
+          cpp: `void merge(vector<int>& arr, int low, int mid, int high) {
+    vector<int> temp;
+    int left = low, right = mid + 1;
+    while (left <= mid && right <= high) {
+        if (arr[left] <= arr[right]) temp.push_back(arr[left++]);
+        else temp.push_back(arr[right++]);
+    }
+    while (left <= mid) temp.push_back(arr[left++]);
+    while (right <= high) temp.push_back(arr[right++]);
+    for (int i = low; i <= high; i++) arr[i] = temp[i - low];
+}
+
+void mergeSort(vector<int>& arr, int low, int high) {
+    if (low >= high) return;
+    int mid = low + (high - low) / 2;
+    mergeSort(arr, low, mid);
+    mergeSort(arr, mid + 1, high);
+    merge(arr, low, mid, high);
+}`,
+          java: `void merge(int[] arr, int low, int mid, int high) {
+    int[] temp = new int[high - low + 1];
+    int left = low, right = mid + 1, k = 0;
+    while (left <= mid && right <= high) {
+        temp[k++] = (arr[left] <= arr[right]) ? arr[left++] : arr[right++];
+    }
+    while (left <= mid) temp[k++] = arr[left++];
+    while (right <= high) temp[k++] = arr[right++];
+    System.arraycopy(temp, 0, arr, low, temp.length);
+}
+void mergeSort(int[] arr, int low, int high) {
+    if (low >= high) return;
+    int mid = low + (high - low) / 2;
+    mergeSort(arr, low, mid);
+    mergeSort(arr, mid + 1, high);
+    merge(arr, low, mid, high);
+}`,
+          python: `def merge_sort(arr: list[int], low: int = 0, high: int | None = None) -> None:
+    if high is None:
+        high = len(arr) - 1
+    if low >= high:
+        return
+    mid = (low + high) // 2
+    merge_sort(arr, low, mid)
+    merge_sort(arr, mid + 1, high)
+    temp = []
+    l, r = low, mid + 1
+    while l <= mid and r <= high:
+        if arr[l] <= arr[r]:
+            temp.append(arr[l]); l += 1
+        else:
+            temp.append(arr[r]); r += 1
+    temp.extend(arr[l:mid+1])
+    temp.extend(arr[r:high+1])
+    arr[low:high+1] = temp`,
+          javascript: `function mergeSort(arr, low = 0, high = arr.length - 1) {
+  if (low >= high) return;
+  const mid = Math.floor((low + high) / 2);
+  mergeSort(arr, low, mid);
+  mergeSort(arr, mid + 1, high);
+  const temp = [];
+  let l = low, r = mid + 1;
+  while (l <= mid && r <= high) {
+    temp.push(arr[l] <= arr[r] ? arr[l++] : arr[r++]);
+  }
+  while (l <= mid) temp.push(arr[l++]);
+  while (r <= high) temp.push(arr[r++]);
+  for (let i = low; i <= high; i++) arr[i] = temp[i - low];
+}`,
+        },
         timeComplexity: 'O(n log n)',
         spaceComplexity: 'O(n)',
         correctnessProof: { en: 'By induction, if both halves are sorted, the two-pointer merge places the smallest remaining element next.', te: 'రెండు భాగాలు sorted గా ఉంటే, two-pointer merge సరైన క్రమంలో కలుపుతుంది.' },
@@ -379,6 +599,21 @@ void mergeSort(vector<int>& arr, int low, int high) {
     sort(arr.begin(), arr.end());
     return arr.back();
 }`,
+        codeByLang: {
+          cpp: `int largestBrute(vector<int> arr) {
+    sort(arr.begin(), arr.end());
+    return arr.back();
+}`,
+          java: `int largestBrute(int[] arr) {
+    Arrays.sort(arr);
+    return arr[arr.length - 1];
+}`,
+          python: `def largest_brute(arr: list[int]) -> int:
+    return sorted(arr)[-1]`,
+          javascript: `function largestBrute(arr) {
+  return [...arr].sort((a, b) => a - b)[arr.length - 1];
+}`,
+        },
         timeComplexity: 'O(n log n)',
         spaceComplexity: 'O(1)',
         limitations: { en: 'Unnecessary O(n log n) sorting just to find one maximum.', te: 'ఒకే గరిష్ట విలువ కోసం O(n log n) sorting అవసరం లేదు.' },
@@ -398,6 +633,35 @@ void mergeSort(vector<int>& arr, int low, int high) {
     }
     return maxi;
 }`,
+        codeByLang: {
+          cpp: `int maxElement(vector<int>& arr) {
+    int maxi = arr[0];
+    for (int i = 1; i < (int)arr.size(); i++) {
+        maxi = max(maxi, arr[i]);
+    }
+    return maxi;
+}`,
+          java: `int maxElement(int[] arr) {
+    int maxi = arr[0];
+    for (int i = 1; i < arr.length; i++) {
+        maxi = Math.max(maxi, arr[i]);
+    }
+    return maxi;
+}`,
+          python: `def max_element(arr: list[int]) -> int:
+    maxi = arr[0]
+    for i in range(1, len(arr)):
+        if arr[i] > maxi:
+            maxi = arr[i]
+    return maxi`,
+          javascript: `function maxElement(arr) {
+  let maxi = arr[0];
+  for (let i = 1; i < arr.length; i++) {
+    if (arr[i] > maxi) maxi = arr[i];
+  }
+  return maxi;
+}`,
+        },
         timeComplexity: 'O(n)',
         spaceComplexity: 'O(1)',
         correctnessProof: { en: 'Every element is compared at least once; `maxi` always holds the max of prefix `arr[0..i]`.', te: 'ప్రతి element పోల్చబడుతుంది కాబట్టి చివరలో గరిష్ట విలువ ఖచ్చితంగా వస్తుంది.' },
@@ -483,6 +747,38 @@ void mergeSort(vector<int>& arr, int low, int high) {
     }
     return {};
 }`,
+        codeByLang: {
+          cpp: `vector<int> twoSumBrute(vector<int>& nums, int target) {
+    int n = nums.size();
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            if (nums[i] + nums[j] == target) return {i, j};
+        }
+    }
+    return {};
+}`,
+          java: `int[] twoSumBrute(int[] nums, int target) {
+    for (int i = 0; i < nums.length; i++)
+        for (int j = i + 1; j < nums.length; j++)
+            if (nums[i] + nums[j] == target) return new int[]{i, j};
+    return new int[]{};
+}`,
+          python: `def two_sum_brute(nums: list[int], target: int) -> list[int]:
+    n = len(nums)
+    for i in range(n):
+        for j in range(i + 1, n):
+            if nums[i] + nums[j] == target:
+                return [i, j]
+    return []`,
+          javascript: `function twoSumBrute(nums, target) {
+  for (let i = 0; i < nums.length; i++) {
+    for (let j = i + 1; j < nums.length; j++) {
+      if (nums[i] + nums[j] === target) return [i, j];
+    }
+  }
+  return [];
+}`,
+        },
         timeComplexity: 'O(n²)',
         spaceComplexity: 'O(1)',
         limitations: { en: 'Quadratic time for large arrays.', te: 'పెద్ద arrays కు O(n²) నెమ్మదిగా ఉంటుంది.' },
@@ -519,6 +815,43 @@ void mergeSort(vector<int>& arr, int low, int high) {
     }
     return {};
 }`,
+        codeByLang: {
+          cpp: `vector<int> twoSum(vector<int>& nums, int target) {
+    unordered_map<int, int> seen;
+    for (int i = 0; i < (int)nums.size(); i++) {
+        int need = target - nums[i];
+        if (seen.count(need)) return {seen[need], i};
+        seen[nums[i]] = i;
+    }
+    return {};
+}`,
+          java: `public int[] twoSum(int[] nums, int target) {
+    Map<Integer, Integer> seen = new HashMap<>();
+    for (int i = 0; i < nums.length; i++) {
+        int need = target - nums[i];
+        if (seen.containsKey(need)) return new int[]{seen.get(need), i};
+        seen.put(nums[i], i);
+    }
+    return new int[]{};
+}`,
+          python: `def twoSum(nums: list[int], target: int) -> list[int]:
+    seen = {}
+    for i, x in enumerate(nums):
+        need = target - x
+        if need in seen:
+            return [seen[need], i]
+        seen[x] = i
+    return []`,
+          javascript: `function twoSum(nums, target) {
+  const seen = new Map();
+  for (let i = 0; i < nums.length; i++) {
+    const need = target - nums[i];
+    if (seen.has(need)) return [seen.get(need), i];
+    seen.set(nums[i], i);
+  }
+  return [];
+}`,
+        },
         timeComplexity: 'O(n)',
         spaceComplexity: 'O(n)',
         correctnessProof: { en: 'When visiting the second element `j` of the valid pair `(i, j)`, element `i` is guaranteed to already be in `seen`.', te: 'రెండవ element `j` వద్దకు వచ్చినప్పుడు మొదటి element `i` ఖచ్చితంగా `seen` లో ఉంటుంది.' },
@@ -619,6 +952,38 @@ void mergeSort(vector<int>& arr, int low, int high) {
     }
     return best;
 }`,
+        codeByLang: {
+          cpp: `int maxSubArray(vector<int>& nums) {
+    int curr = nums[0], best = nums[0];
+    for (int i = 1; i < (int)nums.size(); i++) {
+        curr = max(nums[i], curr + nums[i]);
+        best = max(best, curr);
+    }
+    return best;
+}`,
+          java: `public int maxSubArray(int[] nums) {
+    int curr = nums[0], best = nums[0];
+    for (int i = 1; i < nums.length; i++) {
+        curr = Math.max(nums[i], curr + nums[i]);
+        best = Math.max(best, curr);
+    }
+    return best;
+}`,
+          python: `def maxSubArray(nums: list[int]) -> int:
+    curr = best = nums[0]
+    for x in nums[1:]:
+        curr = max(x, curr + x)
+        best = max(best, curr)
+    return best`,
+          javascript: `function maxSubArray(nums) {
+  let curr = nums[0], best = nums[0];
+  for (let i = 1; i < nums.length; i++) {
+    curr = Math.max(nums[i], curr + nums[i]);
+    best = Math.max(best, curr);
+  }
+  return best;
+}`,
+        },
         timeComplexity: 'O(n)',
         spaceComplexity: 'O(1)',
         correctnessProof: { en: '`curr` equals the maximum sum of any subarray ending at index `i`.', te: 'ప్రతి index `i` వద్ద ముగిసే గరిష్ట subarray sum `curr` లో ఉంటుంది.' },
@@ -719,6 +1084,49 @@ void mergeSort(vector<int>& arr, int low, int high) {
     }
     return -1;
 }`,
+        codeByLang: {
+          cpp: `int search(vector<int>& nums, int target) {
+    int low = 0, high = (int)nums.size() - 1;
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+        if (nums[mid] == target) return mid;
+        else if (nums[mid] < target) low = mid + 1;
+        else high = mid - 1;
+    }
+    return -1;
+}`,
+          java: `public int search(int[] nums, int target) {
+    int low = 0, high = nums.length - 1;
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+        if (nums[mid] == target) return mid;
+        else if (nums[mid] < target) low = mid + 1;
+        else high = mid - 1;
+    }
+    return -1;
+}`,
+          python: `def search(nums: list[int], target: int) -> int:
+    low, high = 0, len(nums) - 1
+    while low <= high:
+        mid = (low + high) // 2
+        if nums[mid] == target:
+            return mid
+        elif nums[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1`,
+          javascript: `function search(nums, target) {
+  let low = 0, high = nums.length - 1;
+  while (low <= high) {
+    const mid = Math.floor((low + high) / 2);
+    if (nums[mid] === target) return mid;
+    else if (nums[mid] < target) low = mid + 1;
+    else high = mid - 1;
+  }
+  return -1;
+}`,
+        },
         timeComplexity: 'O(log n)',
         spaceComplexity: 'O(1)',
         correctnessProof: { en: 'If target exists, it always lies within `[low, high]` by sortedness invariant.', te: 'target ఉంటే ఎల్లప్పుడూ `[low, high]` మధ్యలోనే ఉంటుంది.' },
@@ -827,6 +1235,60 @@ void mergeSort(vector<int>& arr, int low, int high) {
     }
     return ans;
 }`,
+        codeByLang: {
+          cpp: `int minEatingSpeed(vector<int>& piles, int h) {
+    int low = 1, high = *max_element(piles.begin(), piles.end());
+    int ans = high;
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+        long long hrs = 0;
+        for (int p : piles) hrs += (p + mid - 1LL) / mid;
+        if (hrs <= h) {
+            ans = mid;
+            high = mid - 1;
+        } else {
+            low = mid + 1;
+        }
+    }
+    return ans;
+}`,
+          java: `public int minEatingSpeed(int[] piles, int h) {
+    int low = 1, high = 0;
+    for (int p : piles) high = Math.max(high, p);
+    int ans = high;
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+        long hrs = 0;
+        for (int p : piles) hrs += (p + (long) mid - 1) / mid;
+        if (hrs <= h) { ans = mid; high = mid - 1; }
+        else low = mid + 1;
+    }
+    return ans;
+}`,
+          python: `def minEatingSpeed(piles: list[int], h: int) -> int:
+    low, high = 1, max(piles)
+    ans = high
+    while low <= high:
+        mid = (low + high) // 2
+        hrs = sum((p + mid - 1) // mid for p in piles)
+        if hrs <= h:
+            ans = mid
+            high = mid - 1
+        else:
+            low = mid + 1
+    return ans`,
+          javascript: `function minEatingSpeed(piles, h) {
+  let low = 1, high = Math.max(...piles), ans = high;
+  while (low <= high) {
+    const mid = Math.floor((low + high) / 2);
+    let hrs = 0;
+    for (const p of piles) hrs += Math.ceil(p / mid);
+    if (hrs <= h) { ans = mid; high = mid - 1; }
+    else low = mid + 1;
+  }
+  return ans;
+}`,
+        },
         timeComplexity: 'O(N log(max(piles)))',
         spaceComplexity: 'O(1)',
         correctnessProof: { en: 'Total hours `f(K)` is monotonically non-increasing with K.', te: 'K పెరిగేకొద్దీ `f(K)` తగ్గుతూ ఉంటుంది కాబట్టి Binary Search ఖచ్చితమైన కనిష్ట K ని ఇస్తుంది.' },

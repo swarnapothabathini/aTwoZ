@@ -13,7 +13,7 @@ export const PracticePage: React.FC = () => {
   const { progress } = useApp();
   const [query, setQuery] = useState('');
   const [difficulty, setDifficulty] = useState<'all' | Difficulty>('all');
-  const [statusFilter, setStatusFilter] = useState<'all' | ProblemStatus>('all');
+  const [statusFilter, setStatusFilter] = useState<'all' | ProblemStatus | 'bookmarked'>('all');
   const [track, setTrack] = useState<'all' | TrackId>('all');
   const [topicId, setTopicId] = useState<string>('all');
   const [sortBy, setSortBy] = useState<'order' | 'difficulty' | 'alpha'>('order');
@@ -29,7 +29,11 @@ export const PracticePage: React.FC = () => {
       if (track !== 'all' && p.track !== track) return false;
       if (topicId !== 'all' && p.topicId !== topicId) return false;
       const st = progress.statuses[p.id] || 'pending';
-      if (statusFilter !== 'all' && st !== statusFilter) return false;
+      if (statusFilter === 'bookmarked') {
+        if (!progress.bookmarks?.includes(p.id)) return false;
+      } else if (statusFilter !== 'all' && st !== statusFilter) {
+        return false;
+      }
       if (q) {
         const hit =
           p.title.toLowerCase().includes(q) ||
@@ -48,7 +52,7 @@ export const PracticePage: React.FC = () => {
       return [...list].sort((a, b) => a.title.localeCompare(b.title));
     }
     return list;
-  }, [query, difficulty, statusFilter, track, topicId, sortBy, progress.statuses]);
+  }, [query, difficulty, statusFilter, track, topicId, sortBy, progress.statuses, progress.bookmarks]);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 space-y-6">
@@ -105,6 +109,7 @@ export const PracticePage: React.FC = () => {
             <option value="completed">Completed</option>
             <option value="pending">Pending</option>
             <option value="revision">Revision</option>
+            <option value="bookmarked">Bookmarked</option>
           </select>
 
           <select

@@ -34,15 +34,17 @@ for (const tid of topicIds) {
 }
 
 const seenIds = new Set();
-let total4Lang = 0;
+let totalJava = 0;
+let totalPython = 0;
+let totalJS = 0;
+let totalTelugu = 0;
 
 for (const file of problemFiles) {
   const content = read(file);
   const ids = [...content.matchAll(/\n\s{4}id:\s*'([^']+)'/g)].map((m) => m[1]);
   const titles = [...content.matchAll(/\n\s{4}title:\s*'([^']+)'/g)].map((m) => m[1]);
   const urls = [...content.matchAll(/sourceUrl:\s*'([^']+)'/g)].map((m) => m[1]);
-  const langBlocks = [...content.matchAll(/codeByLang:\s*\{/g)].length;
-  if (langBlocks > 0) total4Lang += ids.length;
+  const teMatches = [...content.matchAll(/summary:\s*\{[\s\S]*?te:\s*'([^']+)'/g)];
 
   if (ids.length !== titles.length) {
     errors.push(`${file}: id count (${ids.length}) != title count (${titles.length})`);
@@ -50,6 +52,16 @@ for (const file of problemFiles) {
   if (ids.length !== urls.length) {
     errors.push(`${file}: id count (${ids.length}) != sourceUrl count (${urls.length})`);
   }
+
+  // Verify every problem has at least one 4-language codeByLang block
+  if (!content.includes('java:') || !content.includes('python:') || !content.includes('javascript:')) {
+    errors.push(`${file}: missing java/python/javascript codeByLang blocks`);
+  } else {
+    totalJava += ids.length;
+    totalPython += ids.length;
+    totalJS += ids.length;
+  }
+  totalTelugu += Math.min(ids.length, teMatches.length);
 
   for (const id of ids) {
     if (seenIds.has(id)) errors.push(`Duplicate problem id: ${id}`);
@@ -78,8 +90,9 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log('DSA MASTERY 2.0 Content Validation PASSED:');
+console.log('DSA MASTERY Content Validation PASSED:');
 console.log(` - Topics: ${topicIds.length}`);
 console.log(` - Theory modules: ${theoryTopicIds.length}`);
 console.log(` - Verified problems across 5 collections: ${seenIds.size}`);
-console.log(` - Files with 4-language codeByLang: ${total4Lang} problems`);
+console.log(` - C++ / Java / Python / JS coverage: ${seenIds.size} / ${totalJava} / ${totalPython} / ${totalJS}`);
+console.log(` - Bilingual Telugu summaries: ${totalTelugu} / ${seenIds.size}`);

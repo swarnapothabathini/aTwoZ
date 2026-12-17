@@ -8,6 +8,7 @@ const PROGRESS_KEY = 'dsa_mastery_progress_v1';
 const DEFAULT_PROGRESS: ProgressState = {
   statuses: {},
   notes: {},
+  bookmarks: [],
   recentTopics: [],
   lastVisitedProblemId: null,
   activityDates: [],
@@ -26,6 +27,7 @@ function loadProgress(): ProgressState {
     return {
       statuses: typeof parsed.statuses === 'object' && parsed.statuses ? parsed.statuses : {},
       notes: typeof parsed.notes === 'object' && parsed.notes ? parsed.notes : {},
+      bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
       recentTopics: Array.isArray(parsed.recentTopics) ? parsed.recentTopics : [],
       lastVisitedProblemId: typeof parsed.lastVisitedProblemId === 'string' ? parsed.lastVisitedProblemId : null,
       activityDates: Array.isArray(parsed.activityDates) ? parsed.activityDates : [],
@@ -43,6 +45,7 @@ interface AppContextValue {
   progress: ProgressState;
   setProblemStatus: (problemId: string, status: ProblemStatus) => void;
   setProblemNote: (problemId: string, note: string) => void;
+  toggleBookmark: (problemId: string) => void;
   recordTopicVisit: (topicId: string) => void;
   recordProblemVisit: (problemId: string) => void;
   exportProgress: () => string;
@@ -142,6 +145,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     });
   }, []);
 
+  const toggleBookmark = useCallback((problemId: string) => {
+    setProgress((prev) => {
+      const current = prev.bookmarks || [];
+      const exists = current.includes(problemId);
+      return {
+        ...prev,
+        bookmarks: exists ? current.filter((id) => id !== problemId) : [problemId, ...current],
+      };
+    });
+  }, []);
+
   const recordTopicVisit = useCallback((topicId: string) => {
     setProgress((prev) => {
       const filtered = prev.recentTopics.filter((id) => id !== topicId);
@@ -199,6 +213,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setProgress({
         statuses: validStatuses,
         notes: validNotes,
+        bookmarks: Array.isArray(data.bookmarks)
+          ? data.bookmarks.filter((x: unknown): x is string => typeof x === 'string')
+          : [],
         recentTopics: Array.isArray(data.recentTopics)
           ? data.recentTopics.filter((x: unknown): x is string => typeof x === 'string').slice(0, 6)
           : [],
@@ -244,6 +261,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         progress,
         setProblemStatus,
         setProblemNote,
+        toggleBookmark,
         recordTopicVisit,
         recordProblemVisit,
         exportProgress,

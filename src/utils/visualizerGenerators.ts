@@ -36,20 +36,23 @@ export interface StepFrame {
   extra?: string;
 }
 
-export function generateSteps(algo: AlgoId, targetVal = 23): StepFrame[] {
+export function generateSteps(algo: AlgoId, targetVal = 23, customArray?: number[]): StepFrame[] {
+  const hasCustom = Array.isArray(customArray) && customArray.length >= 2 && customArray.length <= 12;
   switch (algo) {
     case 'array-ops': {
-      const arr = [12, 25, 38, 44, 59];
+      const arr = hasCustom ? [...customArray!] : [12, 25, 38, 44, 59];
+      const midIdx = Math.min(2, arr.length - 1);
+      const inserted = [...arr.slice(0, midIdx), 99, ...arr.slice(midIdx)];
       return [
-        { kind: 'bars', values: [...arr], activeIndices: [], explanation: 'Initial array of 5 elements in contiguous memory.' },
-        { kind: 'bars', values: [...arr], activeIndices: [2], explanation: 'Access arr[2] = 38 in O(1) via base + 2 * 4 bytes.' },
-        { kind: 'bars', values: [12, 25, 99, 38, 44, 59], activeIndices: [2], secondaryIndices: [3, 4, 5], explanation: 'Insert 99 at index 2: shift elements [38, 44, 59] right in O(n).' },
-        { kind: 'bars', values: [12, 25, 38, 44, 59], activeIndices: [2, 3, 4], explanation: 'Delete index 2: shift elements left to fill the gap in O(n).' },
+        { kind: 'bars', values: [...arr], activeIndices: [], explanation: `Initial array of ${arr.length} elements in contiguous memory.` },
+        { kind: 'bars', values: [...arr], activeIndices: [midIdx], explanation: `Access arr[${midIdx}] = ${arr[midIdx]} in O(1) via base + ${midIdx} * 4 bytes.` },
+        { kind: 'bars', values: inserted, activeIndices: [midIdx], secondaryIndices: inserted.slice(midIdx + 1).map((_, k) => midIdx + 1 + k), explanation: `Insert 99 at index ${midIdx}: shift elements right in O(n).` },
+        { kind: 'bars', values: [...arr], activeIndices: [midIdx], explanation: `Delete index ${midIdx}: shift elements left to fill the gap in O(n).` },
       ];
     }
 
     case 'linear-search': {
-      const arr = [14, 7, 23, 42, 8, 19];
+      const arr = hasCustom ? [...customArray!] : [14, 7, 23, 42, 8, 19];
       const frames: StepFrame[] = [
         { kind: 'bars', values: arr, activeIndices: [], explanation: `Linear Search for target = ${targetVal}.` },
       ];
@@ -76,7 +79,7 @@ export function generateSteps(algo: AlgoId, targetVal = 23): StepFrame[] {
     }
 
     case 'binary-search': {
-      const arr = [4, 11, 17, 23, 35, 48, 62, 75];
+      const arr = hasCustom ? [...customArray!].sort((x, y) => x - y) : [4, 11, 17, 23, 35, 48, 62, 75];
       const frames: StepFrame[] = [
         { kind: 'bars', values: arr, activeIndices: [], explanation: `Binary Search for ${targetVal} in sorted array.` },
       ];
@@ -119,7 +122,7 @@ export function generateSteps(algo: AlgoId, targetVal = 23): StepFrame[] {
     }
 
     case 'bubble-sort': {
-      const a = [38, 19, 45, 12, 27, 8];
+      const a = hasCustom ? [...customArray!] : [38, 19, 45, 12, 27, 8];
       const frames: StepFrame[] = [{ kind: 'bars', values: [...a], activeIndices: [], explanation: 'Initial array for Bubble Sort.' }];
       const sorted: number[] = [];
       for (let i = 0; i < a.length - 1; i++) {
@@ -150,7 +153,7 @@ export function generateSteps(algo: AlgoId, targetVal = 23): StepFrame[] {
     }
 
     case 'selection-sort': {
-      const a = [42, 15, 33, 9, 27];
+      const a = hasCustom ? [...customArray!] : [42, 15, 33, 9, 27];
       const frames: StepFrame[] = [{ kind: 'bars', values: [...a], activeIndices: [], explanation: 'Initial array for Selection Sort.' }];
       const sorted: number[] = [];
       for (let i = 0; i < a.length - 1; i++) {
@@ -181,7 +184,7 @@ export function generateSteps(algo: AlgoId, targetVal = 23): StepFrame[] {
     }
 
     case 'insertion-sort': {
-      const a = [29, 10, 14, 37, 13];
+      const a = hasCustom ? [...customArray!] : [29, 10, 14, 37, 13];
       const frames: StepFrame[] = [{ kind: 'bars', values: [...a], activeIndices: [], sortedIndices: [0], explanation: 'First element [29] is trivially sorted.' }];
       for (let i = 1; i < a.length; i++) {
         const key = a[i];
@@ -205,7 +208,7 @@ export function generateSteps(algo: AlgoId, targetVal = 23): StepFrame[] {
     }
 
     case 'merge-sort': {
-      const a = [38, 27, 43, 3, 9, 82, 10];
+      const a = hasCustom ? [...customArray!] : [38, 27, 43, 3, 9, 82, 10];
       const frames: StepFrame[] = [{ kind: 'bars', values: [...a], activeIndices: [], explanation: 'Initial array for Merge Sort (Divide & Conquer).' }];
       function ms(l: number, r: number) {
         if (l >= r) return;
@@ -231,7 +234,7 @@ export function generateSteps(algo: AlgoId, targetVal = 23): StepFrame[] {
     }
 
     case 'quick-sort': {
-      const a = [24, 9, 29, 14, 19, 27];
+      const a = hasCustom ? [...customArray!] : [24, 9, 29, 14, 19, 27];
       const frames: StepFrame[] = [{ kind: 'bars', values: [...a], activeIndices: [], explanation: 'Initial array for Quick Sort (last element as pivot).' }];
       function qs(low: number, high: number) {
         if (low >= high) return;

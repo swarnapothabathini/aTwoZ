@@ -89,6 +89,71 @@ export const INTERVIEW_PROBLEMS: Problem[] = [
     }
     return water;
 }`,
+        codeByLang: {
+          cpp: `int trap(vector<int>& height) {
+    int l = 0, r = (int)height.size() - 1;
+    int leftMax = 0, rightMax = 0, water = 0;
+    while (l <= r) {
+        if (height[l] <= height[r]) {
+            if (height[l] >= leftMax) leftMax = height[l];
+            else water += leftMax - height[l];
+            l++;
+        } else {
+            if (height[r] >= rightMax) rightMax = height[r];
+            else water += rightMax - height[r];
+            r--;
+        }
+    }
+    return water;
+}`,
+          java: `public int trap(int[] height) {
+    int l = 0, r = height.length - 1, leftMax = 0, rightMax = 0, water = 0;
+    while (l <= r) {
+        if (height[l] <= height[r]) {
+            if (height[l] >= leftMax) leftMax = height[l];
+            else water += leftMax - height[l];
+            l++;
+        } else {
+            if (height[r] >= rightMax) rightMax = height[r];
+            else water += rightMax - height[r];
+            r--;
+        }
+    }
+    return water;
+}`,
+          python: `def trap(height: list[int]) -> int:
+    l, r = 0, len(height) - 1
+    left_max = right_max = water = 0
+    while l <= r:
+        if height[l] <= height[r]:
+            if height[l] >= left_max:
+                left_max = height[l]
+            else:
+                water += left_max - height[l]
+            l += 1
+        else:
+            if height[r] >= right_max:
+                right_max = height[r]
+            else:
+                water += right_max - height[r]
+            r -= 1
+    return water`,
+          javascript: `function trap(height) {
+  let l = 0, r = height.length - 1, leftMax = 0, rightMax = 0, water = 0;
+  while (l <= r) {
+    if (height[l] <= height[r]) {
+      if (height[l] >= leftMax) leftMax = height[l];
+      else water += leftMax - height[l];
+      l++;
+    } else {
+      if (height[r] >= rightMax) rightMax = height[r];
+      else water += rightMax - height[r];
+      r--;
+    }
+  }
+  return water;
+}`,
+        },
         timeComplexity: 'O(n)',
         spaceComplexity: 'O(1)',
         correctnessProof: { en: 'When `height[l] <= height[r]`, `rightMax >= height[r] >= height[l]` and `leftMax` is exact, so `min(leftMax, rightMax) = leftMax` when `height[l] < leftMax`.', te: '`height[l] <= height[r]` ఉన్నప్పుడు కుడివైపు కనీసం `height[r]` ఎత్తు ఉంది కాబట్టి `leftMax` ఏ పరిమితి అవుతుంది.' },
@@ -189,6 +254,44 @@ export const INTERVIEW_PROBLEMS: Problem[] = [
     }
     return best;
 }`,
+        codeByLang: {
+          cpp: `int maxArea(vector<int>& height) {
+    int l = 0, r = (int)height.size() - 1, best = 0;
+    while (l < r) {
+        best = max(best, min(height[l], height[r]) * (r - l));
+        if (height[l] < height[r]) l++;
+        else r--;
+    }
+    return best;
+}`,
+          java: `public int maxArea(int[] height) {
+    int l = 0, r = height.length - 1, best = 0;
+    while (l < r) {
+        best = Math.max(best, Math.min(height[l], height[r]) * (r - l));
+        if (height[l] < height[r]) l++;
+        else r--;
+    }
+    return best;
+}`,
+          python: `def maxArea(height: list[int]) -> int:
+    l, r, best = 0, len(height) - 1, 0
+    while l < r:
+        best = max(best, min(height[l], height[r]) * (r - l))
+        if height[l] < height[r]:
+            l += 1
+        else:
+            r -= 1
+    return best`,
+          javascript: `function maxArea(height) {
+  let l = 0, r = height.length - 1, best = 0;
+  while (l < r) {
+    best = Math.max(best, Math.min(height[l], height[r]) * (r - l));
+    if (height[l] < height[r]) l++;
+    else r--;
+  }
+  return best;
+}`,
+        },
         timeComplexity: 'O(n)',
         spaceComplexity: 'O(1)',
         correctnessProof: { en: 'Eliminating the shorter line never discards a larger area because any pair with it and an inner line has width < r-l and height <= h[shorter].', te: 'చిన్న గీతను వదిలేయడం వల్ల గరిష్ట వైశాల్యాన్ని కోల్పోము.' },
@@ -283,6 +386,47 @@ export const INTERVIEW_PROBLEMS: Problem[] = [
     }
     return ans;
 }`,
+        codeByLang: {
+          cpp: `vector<vector<int>> merge(vector<vector<int>>& intervals) {
+    sort(intervals.begin(), intervals.end());
+    vector<vector<int>> ans;
+    for (const auto& iv : intervals) {
+        if (ans.empty() || iv[0] > ans.back()[1]) {
+            ans.push_back(iv);
+        } else {
+            ans.back()[1] = max(ans.back()[1], iv[1]);
+        }
+    }
+    return ans;
+}`,
+          java: `public int[][] merge(int[][] intervals) {
+    Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]));
+    List<int[]> ans = new ArrayList<>();
+    for (int[] iv : intervals) {
+        if (ans.isEmpty() || iv[0] > ans.get(ans.size() - 1)[1]) ans.add(iv);
+        else ans.get(ans.size() - 1)[1] = Math.max(ans.get(ans.size() - 1)[1], iv[1]);
+    }
+    return ans.toArray(new int[0][]);
+}`,
+          python: `def merge(intervals: list[list[int]]) -> list[list[int]]:
+    intervals.sort()
+    ans = []
+    for s, e in intervals:
+        if not ans or s > ans[-1][1]:
+            ans.append([s, e])
+        else:
+            ans[-1][1] = max(ans[-1][1], e)
+    return ans`,
+          javascript: `function merge(intervals) {
+  intervals.sort((a, b) => a[0] - b[0]);
+  const ans = [];
+  for (const iv of intervals) {
+    if (ans.length === 0 || iv[0] > ans[ans.length - 1][1]) ans.push([...iv]);
+    else ans[ans.length - 1][1] = Math.max(ans[ans.length - 1][1], iv[1]);
+  }
+  return ans;
+}`,
+        },
         timeComplexity: 'O(n log n)',
         spaceComplexity: 'O(n)',
         correctnessProof: { en: 'Sorting by start ensures overlapping intervals are always adjacent in the sorted order.', te: 'Sort చేయడం వల్ల కలిసే intervals ఎప్పుడూ పక్కపక్కనే ఉంటాయి.' },
@@ -395,6 +539,81 @@ public:
         mp[key] = dll.begin();
     }
 };`,
+        codeByLang: {
+          cpp: `class LRUCache {
+    int cap;
+    list<pair<int, int>> dll;
+    unordered_map<int, list<pair<int, int>>::iterator> mp;
+public:
+    LRUCache(int capacity) : cap(capacity) {}
+
+    int get(int key) {
+        auto it = mp.find(key);
+        if (it == mp.end()) return -1;
+        dll.splice(dll.begin(), dll, it->second);
+        return it->second->second;
+    }
+
+    void put(int key, int value) {
+        auto it = mp.find(key);
+        if (it != mp.end()) {
+            it->second->second = value;
+            dll.splice(dll.begin(), dll, it->second);
+            return;
+        }
+        if ((int)dll.size() == cap) {
+            int lruKey = dll.back().first;
+            mp.erase(lruKey);
+            dll.pop_back();
+        }
+        dll.emplace_front(key, value);
+        mp[key] = dll.begin();
+    }
+};`,
+          java: `class LRUCache extends LinkedHashMap<Integer, Integer> {
+    private final int cap;
+    public LRUCache(int capacity) { super(capacity, 0.75f, true); this.cap = capacity; }
+    public int get(int key) { return super.getOrDefault(key, -1); }
+    public void put(int key, int value) { super.put(key, value); }
+    @Override protected boolean removeEldestEntry(Map.Entry<Integer, Integer> eldest) {
+        return size() > cap;
+    }
+}`,
+          python: `from collections import OrderedDict
+class LRUCache:
+    def __init__(self, capacity: int):
+        self.cap = capacity
+        self.cache = OrderedDict()
+    def get(self, key: int) -> int:
+        if key not in self.cache:
+            return -1
+        self.cache.move_to_end(key)
+        return self.cache[key]
+    def put(self, key: int, value: int) -> None:
+        if key in self.cache:
+            self.cache.move_to_end(key)
+        self.cache[key] = value
+        if len(self.cache) > self.cap:
+            self.cache.popitem(last=False)`,
+          javascript: `class LRUCache {
+  constructor(capacity) { this.cap = capacity; this.map = new Map(); }
+  get(key) {
+    if (!this.map.has(key)) return -1;
+    const val = this.map.get(key);
+    this.map.delete(key);
+    this.map.set(key, val);
+    return val;
+  }
+  put(key, value) {
+    if (this.map.has(key)) this.map.delete(key);
+    this.map.set(key, value);
+    if (this.map.size > this.cap) {
+      const oldest = this.map.keys().next().value;
+      this.map.delete(oldest);
+    }
+  }
+}`,
+        },
         timeComplexity: 'O(1) average',
         spaceComplexity: 'O(capacity)',
         correctnessProof: { en: '`dll.splice` moves a node in O(1) without invalidating iterators in `mp`.', te: '`dll.splice` iterators ను మార్చకుండానే O(1) లో node ను కదుపుతుంది.' },
@@ -498,6 +717,53 @@ public:
     }
     return dp[amount] > amount ? -1 : dp[amount];
 }`,
+        codeByLang: {
+          cpp: `int coinChange(vector<int>& coins, int amount) {
+    const int INF = amount + 1;
+    vector<int> dp(amount + 1, INF);
+    dp[0] = 0;
+    for (int a = 1; a <= amount; a++) {
+        for (int c : coins) {
+            if (c <= a) {
+                dp[a] = min(dp[a], 1 + dp[a - c]);
+            }
+        }
+    }
+    return dp[amount] > amount ? -1 : dp[amount];
+}`,
+          java: `public int coinChange(int[] coins, int amount) {
+    int inf = amount + 1;
+    int[] dp = new int[amount + 1];
+    Arrays.fill(dp, inf);
+    dp[0] = 0;
+    for (int a = 1; a <= amount; a++) {
+        for (int c : coins) {
+            if (c <= a) dp[a] = Math.min(dp[a], 1 + dp[a - c]);
+        }
+    }
+    return dp[amount] > amount ? -1 : dp[amount];
+}`,
+          python: `def coinChange(coins: list[int], amount: int) -> int:
+    inf = amount + 1
+    dp = [inf] * (amount + 1)
+    dp[0] = 0
+    for a in range(1, amount + 1):
+        for c in coins:
+            if c <= a:
+                dp[a] = min(dp[a], 1 + dp[a - c])
+    return -1 if dp[amount] > amount else dp[amount]`,
+          javascript: `function coinChange(coins, amount) {
+  const inf = amount + 1;
+  const dp = new Array(amount + 1).fill(inf);
+  dp[0] = 0;
+  for (let a = 1; a <= amount; a++) {
+    for (const c of coins) {
+      if (c <= a) dp[a] = Math.min(dp[a], 1 + dp[a - c]);
+    }
+  }
+  return dp[amount] > amount ? -1 : dp[amount];
+}`,
+        },
         timeComplexity: 'O(amount · N)',
         spaceComplexity: 'O(amount)',
         correctnessProof: { en: 'Optimal substructure: any optimal coin set for `a` using last coin `c` must use an optimal set for `a - c`.', te: '`a` కు ఉత్తమ సమాధానం `a - c` యొక్క ఉత్తమ సమాధానంపై ఆధారపడుతుంది.' },

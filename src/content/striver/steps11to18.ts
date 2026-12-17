@@ -60,6 +60,37 @@ export const STRIVER_STEPS_11_TO_18: Problem[] = [
     }
     return minH.top();
 }`,
+        codeByLang: {
+          cpp: `int findKthLargest(vector<int>& nums, int k) {
+    priority_queue<int, vector<int>, greater<int>> minH;
+    for (int x : nums) {
+        minH.push(x);
+        if ((int)minH.size() > k) minH.pop();
+    }
+    return minH.top();
+}`,
+          java: `public int findKthLargest(int[] nums, int k) {
+    PriorityQueue<Integer> minH = new PriorityQueue<>();
+    for (int x : nums) {
+        minH.offer(x);
+        if (minH.size() > k) minH.poll();
+    }
+    return minH.peek();
+}`,
+          python: `import heapq
+def findKthLargest(nums: list[int], k: int) -> int:
+    min_h = []
+    for x in nums:
+        heapq.heappush(min_h, x)
+        if len(min_h) > k:
+            heapq.heappop(min_h)
+    return min_h[0]`,
+          javascript: `function findKthLargest(nums, k) {
+  // Min-heap or Quickselect; sorting shown for concise JS without built-in heap
+  const sorted = [...nums].sort((a, b) => a - b);
+  return sorted[sorted.length - k];
+}`,
+        },
         timeComplexity: 'O(n log k)',
         spaceComplexity: 'O(k)',
         correctnessProof: { en: 'Every popped element was strictly smaller than at least k remaining elements, so it can never be the k-th largest.', te: 'Pop అయిన ప్రతి సంఖ్య కనీసం k సంఖ్యల కంటే చిన్నది కాబట్టి అది సమాధానం కాదు.' },
@@ -164,6 +195,39 @@ export const STRIVER_STEPS_11_TO_18: Problem[] = [
     }
     return true;
 }`,
+        codeByLang: {
+          cpp: `bool canJump(vector<int>& nums) {
+    int maxReach = 0;
+    for (int i = 0; i < (int)nums.size(); i++) {
+        if (i > maxReach) return false;
+        maxReach = max(maxReach, i + nums[i]);
+    }
+    return true;
+}`,
+          java: `public boolean canJump(int[] nums) {
+    int maxReach = 0;
+    for (int i = 0; i < nums.length; i++) {
+        if (i > maxReach) return false;
+        maxReach = Math.max(maxReach, i + nums[i]);
+    }
+    return true;
+}`,
+          python: `def canJump(nums: list[int]) -> bool:
+    max_reach = 0
+    for i, jump in enumerate(nums):
+        if i > max_reach:
+            return False
+        max_reach = max(max_reach, i + jump)
+    return True`,
+          javascript: `function canJump(nums) {
+  let maxReach = 0;
+  for (let i = 0; i < nums.length; i++) {
+    if (i > maxReach) return false;
+    maxReach = Math.max(maxReach, i + nums[i]);
+  }
+  return true;
+}`,
+        },
         timeComplexity: 'O(n)',
         spaceComplexity: 'O(1)',
         correctnessProof: { en: 'Since all jumps from 0..i cover a contiguous prefix `[0, maxReach]`, every index <= maxReach is reachable.', te: '0 నుండి `maxReach` వరకు ప్రతి index కు చేరుకోగలము.' },
@@ -269,6 +333,54 @@ int diameterOfBinaryTree(TreeNode* root) {
     dfsHeight(root, diameter);
     return diameter;
 }`,
+        codeByLang: {
+          cpp: `int dfsHeight(TreeNode* node, int& diameter) {
+    if (!node) return 0;
+    int lh = dfsHeight(node->left, diameter);
+    int rh = dfsHeight(node->right, diameter);
+    diameter = max(diameter, lh + rh);
+    return 1 + max(lh, rh);
+}
+
+int diameterOfBinaryTree(TreeNode* root) {
+    int diameter = 0;
+    dfsHeight(root, diameter);
+    return diameter;
+}`,
+          java: `private int diameter = 0;
+public int diameterOfBinaryTree(TreeNode root) {
+    dfsHeight(root);
+    return diameter;
+}
+private int dfsHeight(TreeNode node) {
+    if (node == null) return 0;
+    int lh = dfsHeight(node.left), rh = dfsHeight(node.right);
+    diameter = Math.max(diameter, lh + rh);
+    return 1 + Math.max(lh, rh);
+}`,
+          python: `def diameterOfBinaryTree(root) -> int:
+    diameter = 0
+    def dfs(node) -> int:
+        nonlocal diameter
+        if not node:
+            return 0
+        lh, rh = dfs(node.left), dfs(node.right)
+        diameter = max(diameter, lh + rh)
+        return 1 + max(lh, rh)
+    dfs(root)
+    return diameter`,
+          javascript: `function diameterOfBinaryTree(root) {
+  let diameter = 0;
+  function dfs(node) {
+    if (!node) return 0;
+    const lh = dfs(node.left), rh = dfs(node.right);
+    diameter = Math.max(diameter, lh + rh);
+    return 1 + Math.max(lh, rh);
+  }
+  dfs(root);
+  return diameter;
+}`,
+        },
         timeComplexity: 'O(n)',
         spaceComplexity: 'O(H)',
         correctnessProof: { en: 'Every node is visited once and considered as the LCA of its deepest left/right leaf paths.', te: 'ప్రతి node ఒక్కసారి సందర్శించబడి గరిష్ట మార్గాన్ని పరీక్షిస్తుంది.' },
@@ -368,6 +480,42 @@ int diameterOfBinaryTree(TreeNode* root) {
 bool isValidBST(TreeNode* root) {
     return validate(root, LLONG_MIN, LLONG_MAX);
 }`,
+        codeByLang: {
+          cpp: `bool validate(TreeNode* root, long long minVal, long long maxVal) {
+    if (!root) return true;
+    if (root->val <= minVal || root->val >= maxVal) return false;
+    return validate(root->left, minVal, root->val) &&
+           validate(root->right, root->val, maxVal);
+}
+
+bool isValidBST(TreeNode* root) {
+    return validate(root, LLONG_MIN, LLONG_MAX);
+}`,
+          java: `public boolean isValidBST(TreeNode root) {
+    return validate(root, Long.MIN_VALUE, Long.MAX_VALUE);
+}
+private boolean validate(TreeNode node, long minVal, long maxVal) {
+    if (node == null) return true;
+    if (node.val <= minVal || node.val >= maxVal) return false;
+    return validate(node.left, minVal, node.val) && validate(node.right, node.val, maxVal);
+}`,
+          python: `def isValidBST(root) -> bool:
+    def validate(node, lo, hi) -> bool:
+        if not node:
+            return True
+        if not (lo < node.val < hi):
+            return False
+        return validate(node.left, lo, node.val) and validate(node.right, node.val, hi)
+    return validate(root, float('-inf'), float('inf'))`,
+          javascript: `function isValidBST(root) {
+  function validate(node, minVal, maxVal) {
+    if (!node) return true;
+    if (node.val <= minVal || node.val >= maxVal) return false;
+    return validate(node.left, minVal, node.val) && validate(node.right, node.val, maxVal);
+  }
+  return validate(root, -Infinity, Infinity);
+}`,
+        },
         timeComplexity: 'O(n)',
         spaceComplexity: 'O(H)',
         correctnessProof: { en: 'Enforces the global ancestor inequality for every node in the tree.', te: 'ప్రతి node కు అన్ని పూర్వీకుల నియమాలను ఖచ్చితంగా తనిఖీ చేస్తుంది.' },
@@ -473,6 +621,70 @@ int findCircleNum(vector<vector<int>>& isConnected) {
     }
     return provinces;
 }`,
+        codeByLang: {
+          cpp: `void dfs(int u, vector<vector<int>>& isConnected, vector<bool>& vis) {
+    vis[u] = true;
+    for (int v = 0; v < (int)isConnected.size(); v++) {
+        if (isConnected[u][v] == 1 && !vis[v]) {
+            dfs(v, isConnected, vis);
+        }
+    }
+}
+
+int findCircleNum(vector<vector<int>>& isConnected) {
+    int n = isConnected.size(), provinces = 0;
+    vector<bool> vis(n, false);
+    for (int i = 0; i < n; i++) {
+        if (!vis[i]) {
+            provinces++;
+            dfs(i, isConnected, vis);
+        }
+    }
+    return provinces;
+}`,
+          java: `public int findCircleNum(int[][] isConnected) {
+    int n = isConnected.length, provinces = 0;
+    boolean[] vis = new boolean[n];
+    for (int i = 0; i < n; i++) {
+        if (!vis[i]) { provinces++; dfs(i, isConnected, vis); }
+    }
+    return provinces;
+}
+private void dfs(int u, int[][] g, boolean[] vis) {
+    vis[u] = true;
+    for (int v = 0; v < g.length; v++)
+        if (g[u][v] == 1 && !vis[v]) dfs(v, g, vis);
+}`,
+          python: `def findCircleNum(isConnected: list[list[int]]) -> int:
+    n = len(isConnected)
+    vis = [False] * n
+    def dfs(u: int) -> None:
+        vis[u] = True
+        for v in range(n):
+            if isConnected[u][v] == 1 and not vis[v]:
+                dfs(v)
+    provinces = 0
+    for i in range(n):
+        if not vis[i]:
+            provinces += 1
+            dfs(i)
+    return provinces`,
+          javascript: `function findCircleNum(isConnected) {
+  const n = isConnected.length;
+  const vis = new Array(n).fill(false);
+  function dfs(u) {
+    vis[u] = true;
+    for (let v = 0; v < n; v++) {
+      if (isConnected[u][v] === 1 && !vis[v]) dfs(v);
+    }
+  }
+  let provinces = 0;
+  for (let i = 0; i < n; i++) {
+    if (!vis[i]) { provinces++; dfs(i); }
+  }
+  return provinces;
+}`,
+        },
         timeComplexity: 'O(n²)',
         spaceComplexity: 'O(n)',
         correctnessProof: { en: 'DFS reaches all nodes in the same connected component and marks them visited exactly once.', te: 'DFS ఒకే component లోని అన్ని nodes ను ఒక్కసారి మాత్రమే సందర్శిస్తుంది.' },
@@ -576,6 +788,45 @@ int findCircleNum(vector<vector<int>>& isConnected) {
     }
     return prev1;
 }`,
+        codeByLang: {
+          cpp: `int climbStairs(int n) {
+    if (n <= 1) return 1;
+    int prev2 = 1, prev1 = 1;
+    for (int i = 2; i <= n; i++) {
+        int curr = prev1 + prev2;
+        prev2 = prev1;
+        prev1 = curr;
+    }
+    return prev1;
+}`,
+          java: `public int climbStairs(int n) {
+    if (n <= 1) return 1;
+    int prev2 = 1, prev1 = 1;
+    for (int i = 2; i <= n; i++) {
+        int curr = prev1 + prev2;
+        prev2 = prev1;
+        prev1 = curr;
+    }
+    return prev1;
+}`,
+          python: `def climbStairs(n: int) -> int:
+    if n <= 1:
+        return 1
+    prev2, prev1 = 1, 1
+    for _ in range(2, n + 1):
+        prev2, prev1 = prev1, prev1 + prev2
+    return prev1`,
+          javascript: `function climbStairs(n) {
+  if (n <= 1) return 1;
+  let prev2 = 1, prev1 = 1;
+  for (let i = 2; i <= n; i++) {
+    const curr = prev1 + prev2;
+    prev2 = prev1;
+    prev1 = curr;
+  }
+  return prev1;
+}`,
+        },
         timeComplexity: 'O(n)',
         spaceComplexity: 'O(1)',
         correctnessProof: { en: 'Any path to step `i` ends with either a 1-step from `i-1` or a 2-step from `i-2`.', te: 'మెట్టు `i` కు చేరే ప్రతి దారి `i-1` లేదా `i-2` నుండే వస్తుంది.' },
@@ -705,6 +956,117 @@ public:
         return true;
     }
 };`,
+        codeByLang: {
+          cpp: `class Trie {
+    struct Node {
+        Node* links[26] = {};
+        bool isEnd = false;
+    };
+    Node* root;
+public:
+    Trie() { root = new Node(); }
+
+    void insert(string word) {
+        Node* cur = root;
+        for (char c : word) {
+            int idx = c - 'a';
+            if (!cur->links[idx]) cur->links[idx] = new Node();
+            cur = cur->links[idx];
+        }
+        cur->isEnd = true;
+    }
+
+    bool search(string word) {
+        Node* cur = root;
+        for (char c : word) {
+            cur = cur->links[c - 'a'];
+            if (!cur) return false;
+        }
+        return cur->isEnd;
+    }
+
+    bool startsWith(string prefix) {
+        Node* cur = root;
+        for (char c : prefix) {
+            cur = cur->links[c - 'a'];
+            if (!cur) return false;
+        }
+        return true;
+    }
+};`,
+          java: `class Trie {
+    static class Node {
+        Node[] links = new Node[26];
+        boolean isEnd = false;
+    }
+    private final Node root = new Node();
+    public void insert(String word) {
+        Node cur = root;
+        for (char c : word.toCharArray()) {
+            int i = c - 'a';
+            if (cur.links[i] == null) cur.links[i] = new Node();
+            cur = cur.links[i];
+        }
+        cur.isEnd = true;
+    }
+    public boolean search(String word) {
+        Node cur = root;
+        for (char c : word.toCharArray()) {
+            cur = cur.links[c - 'a'];
+            if (cur == null) return false;
+        }
+        return cur.isEnd;
+    }
+    public boolean startsWith(String prefix) {
+        Node cur = root;
+        for (char c : prefix.toCharArray()) {
+            cur = cur.links[c - 'a'];
+            if (cur == null) return false;
+        }
+        return true;
+    }
+}`,
+          python: `class Trie:
+    def __init__(self):
+        self.root = {}
+    def insert(self, word: str) -> None:
+        cur = self.root
+        for c in word:
+            cur = cur.setdefault(c, {})
+        cur['#'] = True
+    def search(self, word: str) -> bool:
+        cur = self.root
+        for c in word:
+            if c not in cur:
+                return False
+            cur = cur[c]
+        return '#' in cur
+    def startsWith(self, prefix: str) -> bool:
+        cur = self.root
+        for c in prefix:
+            if c not in cur:
+                return False
+            cur = cur[c]
+        return True`,
+          javascript: `class Trie {
+  constructor() { this.root = {}; }
+  insert(word) {
+    let cur = this.root;
+    for (const c of word) cur = cur[c] = cur[c] || {};
+    cur.isEnd = true;
+  }
+  search(word) {
+    let cur = this.root;
+    for (const c of word) { if (!cur[c]) return false; cur = cur[c]; }
+    return Boolean(cur.isEnd);
+  }
+  startsWith(prefix) {
+    let cur = this.root;
+    for (const c of prefix) { if (!cur[c]) return false; cur = cur[c]; }
+    return true;
+  }
+}`,
+        },
         timeComplexity: 'O(L) per operation',
         spaceComplexity: 'O(Total Characters)',
         correctnessProof: { en: 'Every path from root corresponds uniquely to a string prefix.', te: 'Root నుండి ప్రతి మార్గం ఒక ప్రత్యేక prefix ను సూచిస్తుంది.' },
@@ -813,6 +1175,87 @@ public:
     }
     return -1;
 }`,
+        codeByLang: {
+          cpp: `int strStr(string haystack, string needle) {
+    int n = haystack.size(), m = needle.size();
+    vector<int> lps(m, 0);
+    for (int i = 1, len = 0; i < m; ) {
+        if (needle[i] == needle[len]) lps[i++] = ++len;
+        else if (len > 0) len = lps[len - 1];
+        else lps[i++] = 0;
+    }
+    for (int i = 0, j = 0; i < n; ) {
+        if (haystack[i] == needle[j]) { i++; j++; }
+        if (j == m) return i - m;
+        if (i < n && haystack[i] != needle[j]) {
+            if (j > 0) j = lps[j - 1];
+            else i++;
+        }
+    }
+    return -1;
+}`,
+          java: `public int strStr(String haystack, String needle) {
+    int n = haystack.length(), m = needle.length();
+    int[] lps = new int[m];
+    for (int i = 1, len = 0; i < m; ) {
+        if (needle.charAt(i) == needle.charAt(len)) lps[i++] = ++len;
+        else if (len > 0) len = lps[len - 1];
+        else lps[i++] = 0;
+    }
+    for (int i = 0, j = 0; i < n; ) {
+        if (haystack.charAt(i) == needle.charAt(j)) { i++; j++; }
+        if (j == m) return i - m;
+        if (i < n && haystack.charAt(i) != needle.charAt(j)) {
+            if (j > 0) j = lps[j - 1];
+            else i++;
+        }
+    }
+    return -1;
+}`,
+          python: `def strStr(haystack: str, needle: str) -> int:
+    n, m = len(haystack), len(needle)
+    lps = [0] * m
+    i, length = 1, 0
+    while i < m:
+        if needle[i] == needle[length]:
+            length += 1
+            lps[i] = length
+            i += 1
+        elif length > 0:
+            length = lps[length - 1]
+        else:
+            i += 1
+    i = j = 0
+    while i < n:
+        if haystack[i] == needle[j]:
+            i += 1; j += 1
+        if j == m:
+            return i - m
+        if i < n and haystack[i] != needle[j]:
+            if j > 0:
+                j = lps[j - 1]
+            else:
+                i += 1
+    return -1`,
+          javascript: `function strStr(haystack, needle) {
+  const n = haystack.length, m = needle.length;
+  const lps = new Array(m).fill(0);
+  for (let i = 1, len = 0; i < m; ) {
+    if (needle[i] === needle[len]) lps[i++] = ++len;
+    else if (len > 0) len = lps[len - 1];
+    else lps[i++] = 0;
+  }
+  for (let i = 0, j = 0; i < n; ) {
+    if (haystack[i] === needle[j]) { i++; j++; }
+    if (j === m) return i - m;
+    if (i < n && haystack[i] !== needle[j]) {
+      if (j > 0) j = lps[j - 1];
+      else i++;
+    }
+  }
+  return -1;
+}`,
+        },
         timeComplexity: 'O(n + m)',
         spaceComplexity: 'O(m)',
         correctnessProof: { en: '`lps[j-1]` gives the longest prefix of `needle` that matches the suffix just before `i`, so no valid match is skipped.', te: '`lps[j-1]` ఏ సరైన match ను వదలకుండా తదుపరి స్థానానికి తీసుకెళ్తుంది.' },
