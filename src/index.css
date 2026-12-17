@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    font-family: 'Inter', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  code, pre, kbd {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}
+
+/* PrismJS C++ Dark/Light token overrides */
+.code-block pre[class*="language-"] {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  background: transparent;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  overflow-x: auto;
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: #64748b;
+  font-style: italic;
+}
+.dark .token.comment {
+  color: #94a3b8;
+}
+
+.token.keyword,
+.token.control,
+.token.directive {
+  color: #7c3aed;
+  font-weight: 500;
+}
+.dark .token.keyword,
+.dark .token.control,
+.dark .token.directive {
+  color: #c084fc;
+}
+
+.token.function,
+.token.class-name {
+  color: #0284c7;
+}
+.dark .token.function,
+.dark .token.class-name {
+  color: #38bdf8;
+}
+
+.token.string,
+.token.char {
+  color: #059669;
+}
+.dark .token.string,
+.dark .token.char {
+  color: #34d399;
+}
+
+.token.number,
+.token.boolean {
+  color: #d97706;
+}
+.dark .token.number,
+.dark .token.boolean {
+  color: #fbbf24;
+}
+
+.token.operator,
+.token.punctuation {
+  color: #475569;
+}
+.dark .token.operator,
+.dark .token.punctuation {
+  color: #cbd5e1;
+}

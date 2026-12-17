@@ -1,0 +1,5 @@
+# Theory Audit (`THEORY_AUDIT.md`)
+
+- **18/18 Topics Complete** (`src/content/theory/part1.ts`, `part2.ts`, `part3.ts`):
+  1. Basics, 2. Sorting, 3. Arrays (incl. Difference Arrays & Matrix ops), 4. Binary Search (incl. BS on Answers), 5. Strings, 6. Linked Lists (Singly, Doubly, Circular Singly/Doubly, Sort LL, Flatten LL, Cycle Detection), 7. Recursion & Backtracking (Parameterized/Functional/Tail, Pick/Not-Pick), 8. Bit Manipulation, 9. Stacks & Queues (Monotonic Stack/Queue, Infix/Postfix, Histogram), 10. Sliding Window & Two Pointer, 11. Heaps, 12. Greedy, 13. Binary Trees (Full/Complete/Perfect/Balanced/Skewed, Morris Traversal, Views), 14. BST & Advanced Trees (AVL, Red-Black, Segment Tree, Fenwick Tree, Lazy Propagation, Binary Lifting), 15. Graphs (BFS/DFS, Topo, Shortest Paths, MST/DSU, 0-1 BFS, Bipartite, Tarjan Bridges, Kosaraju SCC), 16. Dynamic Programming (1D, Grid, Knapsack, String, Stock, LIS, Partition, Bitmask, Digit, Tree DP), 17. Tries, 18. Advanced Strings (KMP, Z-Algorithm, Rabin-Karp, Suffix Array, Suffix Automaton).
+- Every module includes English & Telugu explanations, SVG visual diagrams, and C++ implementations.
