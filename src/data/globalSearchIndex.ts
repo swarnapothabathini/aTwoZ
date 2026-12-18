@@ -55,6 +55,16 @@ export const GLOBAL_MODULE_ENTRIES: SearchModuleEntry[] = [
   { title: 'Memory Management, Paging, TLB & Virtual Memory', module: 'OS', path: '/os#memory-paging', keywords: 'fragmentation page fault lru thrashing belady' },
   { title: 'File Systems (Inodes), RAID, IPC (epoll) & Linux CoW', module: 'OS', path: '/os#filesystems-raid', keywords: 'hard soft link scan mmap containers namespaces cgroups' },
 
+  // Core CS: Computer Networks
+  { title: 'OSI vs TCP/IP Model, Switching & Delays', module: 'CN', path: '/cn#osi-tcpip', keywords: 'pdu encapsulation packet circuit transmission propagation' },
+  { title: 'Data Link Layer: MAC, ARP, CRC, Sliding Window & CSMA', module: 'CN', path: '/cn#data-link', keywords: 'go back n selective repeat csma cd ca' },
+  { title: 'Network Layer: IPv4, CIDR Subnetting, NAT, IPv6 & Routing', module: 'CN', path: '/cn#subnetting-nat', keywords: 'ospf rip bgp icmp traceroute private ip' },
+  { title: 'Transport Layer: TCP vs UDP, 3-Way Handshake & Congestion', module: 'CN', path: '/cn#tcp-udp', keywords: 'syn ack time_wait cwnd slow start aimd' },
+  { title: 'DNS Resolution, DHCP (DORA) & Ports', module: 'CN', path: '/cn#dns-dhcp', keywords: 'cname mx txt root tld authoritative' },
+  { title: 'HTTP/1.1 vs HTTP/2 vs HTTP/3 (QUIC), REST, gRPC & WebSockets', module: 'CN', path: '/cn#http-evolution', keywords: 'multiplexing hol idempotency status codes sse' },
+  { title: 'TLS 1.3 Handshake, HTTPS, Forward Secrecy & Proxies', module: 'CN', path: '/cn#tls-security', keywords: 'ecdhe certificate firewall reverse proxy vpn' },
+  { title: 'Load Balancing (L4/L7), CDN, Anycast & URL Browser Flow', module: 'CN', path: '/cn#url-flow', keywords: 'google.com what happens when you type url socket' },
+
   // Interview Prep & Visualizers
   { title: 'C++ STL, Java Collections & 16 DSA Patterns', module: 'Interview Prep', path: '/interview-prep', keywords: 'vector map set priority_queue arraydeque hashmap treeset' },
   { title: '2D Grid Pathfinding (BFS/A*) & Sorting Race Mode', module: 'Visualizer', path: '/visualizer', keywords: 'grid pathfinding race bubble merge quick sort' },

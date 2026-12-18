@@ -11,6 +11,7 @@ import {
   Database,
   Flame,
   GitFork,
+  Globe,
   Layers,
   Network,
   Sparkles,
@@ -231,6 +232,7 @@ export const HomePage: React.FC = () => {
             { to: '/graphs', title: 'Graphs & Advanced Graphs', desc: 'BFS/DFS, Dijkstra, Bellman-Ford, Kruskal, Prim, Tarjan, Max Flow', badge: '15 Algorithms', icon: Network, color: 'text-amber-500' },
             { to: '/database', title: 'Core CS: Database (DBMS)', desc: 'Intro, ER, SQL Joins/Window, 1NF–BCNF, B+ Tree, ACID, MVCC, CAP', badge: '16 Sections', icon: Database, color: 'text-purple-500' },
             { to: '/os', title: 'Core CS: Operating Systems', desc: 'Dual-Mode, Syscalls, Scheduling, Mutex, Deadlocks, Paging, Linux', badge: '10 Sections', icon: Cpu, color: 'text-rose-500' },
+            { to: '/cn', title: 'Core CS: Computer Networks', desc: 'OSI/TCP-IP, CIDR, TCP 3-Way, DNS, HTTP/3, TLS 1.3, LB & CDN', badge: '10 Sections', icon: Globe, color: 'text-cyan-500' },
             { to: '/interview-prep', title: 'STL, Java & 16 Patterns', desc: 'Complete C++ STL, Java Collections & 16 Coding Patterns Playbook', badge: 'Cheat Sheets', icon: Sparkles, color: 'text-teal-500' },
             { to: '/code-visualizer', title: 'Code Studio & Visualizer', desc: 'Breakpoints, Recursion Call Stack, 2D DP, Grid A* & Sorting Race', badge: 'Interactive', icon: Terminal, color: 'text-indigo-600' },
           ].map((mod) => {

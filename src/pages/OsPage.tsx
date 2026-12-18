@@ -89,6 +89,12 @@ export const OsPage: React.FC = () => {
                   <span>Database Systems (DBMS)</span>
                 </Link>
                 <Link
+                  to="/cn"
+                  className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-sky-700 hover:bg-sky-50 dark:text-sky-400 dark:hover:bg-sky-950/50"
+                >
+                  <span>→ Computer Networks (CN)</span>
+                </Link>
+                <Link
                   to="/time-complexity"
                   className="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
                 >
@@ -124,6 +130,12 @@ export const OsPage: React.FC = () => {
                   className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
                 >
                   Database (DBMS)
+                </Link>
+                <Link
+                  to="/cn"
+                  className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                >
+                  Networks (CN)
                 </Link>
               </div>
             </div>

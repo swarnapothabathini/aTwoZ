@@ -80,6 +80,12 @@ export const DatabasePage: React.FC = () => {
                   → Operating Systems (OS)
                 </Link>
                 <Link
+                  to="/cn"
+                  className="block rounded-lg px-2.5 py-1.5 text-xs font-semibold text-sky-700 hover:bg-sky-50 dark:text-sky-400 dark:hover:bg-sky-950/50"
+                >
+                  → Computer Networks (CN)
+                </Link>
+                <Link
                   to="/trees#b-tree"
                   className="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-emerald-700 hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-950/50"
                 >

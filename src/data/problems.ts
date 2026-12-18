@@ -5,6 +5,8 @@ import { LEETCODE_EXTRA_PROBLEMS } from '../content/collections/leetcodeExtra';
 import { GFG_EXTRA_PROBLEMS } from '../content/collections/gfgExtra';
 import { COMPANY_INTERVIEW_PROBLEMS } from '../content/collections/companyInterview';
 import { ADVANCED_CHALLENGE_PROBLEMS } from '../content/collections/advancedChallenges';
+import { FAANG_STRINGS_PART_1 } from '../content/collections/faangStrings';
+import { FAANG_STRINGS_PART_2 } from '../content/collections/faangStringsPart2';
 
 export const ALL_PROBLEMS: Problem[] = [
   ...STRIVER_PROBLEMS,
@@ -12,6 +14,8 @@ export const ALL_PROBLEMS: Problem[] = [
   ...GFG_EXTRA_PROBLEMS,
   ...INTERVIEW_PROBLEMS,
   ...COMPANY_INTERVIEW_PROBLEMS,
+  ...FAANG_STRINGS_PART_1,
+  ...FAANG_STRINGS_PART_2,
   ...ADVANCED_CHALLENGE_PROBLEMS,
 ];
 
@@ -39,7 +43,11 @@ export function getProblemCoverageStats() {
     striverCount: STRIVER_PROBLEMS.length,
     leetcodeExtraCount: LEETCODE_EXTRA_PROBLEMS.length,
     gfgExtraCount: GFG_EXTRA_PROBLEMS.length,
-    companyCount: INTERVIEW_PROBLEMS.length + COMPANY_INTERVIEW_PROBLEMS.length,
+    companyCount:
+      INTERVIEW_PROBLEMS.length +
+      COMPANY_INTERVIEW_PROBLEMS.length +
+      FAANG_STRINGS_PART_1.length +
+      FAANG_STRINGS_PART_2.length,
     advancedCount: ADVANCED_CHALLENGE_PROBLEMS.length,
     with4Langs,
     withTelugu,

@@ -10,6 +10,7 @@ import {
   Database,
   FileText,
   GitFork,
+  Globe,
   Home,
   Languages,
   Layers,
@@ -34,7 +35,9 @@ export const Navbar: React.FC = () => {
   const coreCsRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
   const isCoreCsActive =
-    location.pathname.startsWith('/database') || location.pathname.startsWith('/os');
+    location.pathname.startsWith('/database') ||
+    location.pathname.startsWith('/os') ||
+    location.pathname.startsWith('/cn');
 
   useEffect(() => {
     const handleOutside = (e: MouseEvent) => {
@@ -49,6 +52,7 @@ export const Navbar: React.FC = () => {
   const coreCsItems = [
     { to: '/database', label: 'Database Systems (DBMS)', desc: '16 Sections: SQL, ACID, Indexing, MVCC', icon: Database },
     { to: '/os', label: 'Operating Systems (OS)', desc: '10 Sections: Scheduling, Locks, Paging, Linux', icon: Cpu },
+    { to: '/cn', label: 'Computer Networks (CN)', desc: '10 Sections: OSI, TCP/UDP, DNS, TLS, HTTP/3', icon: Globe },
   ];
 
   const navItems = [

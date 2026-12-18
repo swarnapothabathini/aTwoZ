@@ -19,6 +19,7 @@ const TreesPage = lazy(() => import('./pages/TreesPage').then((m) => ({ default:
 const DatabasePage = lazy(() => import('./pages/DatabasePage').then((m) => ({ default: m.DatabasePage })));
 const StacksQueuesPage = lazy(() => import('./pages/StacksQueuesPage').then((m) => ({ default: m.StacksQueuesPage })));
 const OsPage = lazy(() => import('./pages/OsPage').then((m) => ({ default: m.OsPage })));
+const CnPage = lazy(() => import('./pages/CnPage').then((m) => ({ default: m.CnPage })));
 
 const PageLoader = () => (
   <div className="mx-auto flex min-h-[50vh] max-w-7xl items-center justify-center px-4">
@@ -45,6 +46,7 @@ export function App() {
               <Route path="/database" element={<DatabasePage />} />
               <Route path="/stacks-queues" element={<StacksQueuesPage />} />
               <Route path="/os" element={<OsPage />} />
+              <Route path="/cn" element={<CnPage />} />
               <Route path="/striver-a2z" element={<StriverA2ZPage />} />
               <Route path="/interview-prep" element={<InterviewPrepPage />} />
               <Route path="/visualizer" element={<VisualizerPage />} />
