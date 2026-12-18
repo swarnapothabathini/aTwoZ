@@ -6,6 +6,7 @@ import 'prismjs/components/prism-cpp';
 import 'prismjs/components/prism-java';
 import 'prismjs/components/prism-python';
 import 'prismjs/components/prism-javascript';
+import 'prismjs/components/prism-sql';
 import { Check, Copy, Download, Maximize2, Minimize2, Terminal } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { UI_TEXT } from '../../i18n/translations';
@@ -24,6 +25,7 @@ const EXT_MAP: Record<string, string> = {
   java: 'java',
   python: 'py',
   javascript: 'js',
+  sql: 'sql',
 };
 
 export const CodeBlock: React.FC<CodeBlockProps> = ({

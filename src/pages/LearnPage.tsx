@@ -156,6 +156,32 @@ export const LearnPage: React.FC = () => {
                 </Link>
               </div>
             )}
+            {(topic.id === 'trees' || topic.id === 'bst' || topic.id === 'heaps' || topic.id === 'tries') && (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50/60 p-3.5 dark:border-emerald-900 dark:bg-emerald-950/30">
+                <span className="text-xs font-semibold text-emerald-900 dark:text-emerald-200">
+                  Explore all 14 Tree Data Structures (BT, BST, AVL, Red-Black, Heap, Trie, Segment Tree, Fenwick, B-Tree, Splay, Treap, KD-Tree) in C++, Java, Python &amp; JS.
+                </span>
+                <Link
+                  to="/trees"
+                  className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
+                >
+                  Open Complete Trees Guide →
+                </Link>
+              </div>
+            )}
+            {topic.id === 'stack-queue' && (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-200 bg-indigo-50/60 p-3.5 dark:border-indigo-900 dark:bg-indigo-950/30">
+                <span className="text-xs font-semibold text-indigo-900 dark:text-indigo-200">
+                  Explore full Stack, Circular Queue, Deque, Expression Parsing, Monotonic Stack &amp; Famous Interview Problems with SVG diagrams.
+                </span>
+                <Link
+                  to="/stacks-queues"
+                  className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
+                >
+                  Open Stacks &amp; Queues Mastery →
+                </Link>
+              </div>
+            )}
           </section>
 
           {/* Terminology */}

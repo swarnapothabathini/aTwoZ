@@ -13,6 +13,10 @@ import { NotesPage } from './pages/NotesPage';
 import { ProblemPage } from './pages/ProblemPage';
 import { TimeComplexityPage } from './pages/TimeComplexityPage';
 import { GraphsPage } from './pages/GraphsPage';
+import { TreesPage } from './pages/TreesPage';
+import { DatabasePage } from './pages/DatabasePage';
+import { StacksQueuesPage } from './pages/StacksQueuesPage';
+import { OsPage } from './pages/OsPage';
 
 export function App() {
   return (
@@ -25,6 +29,10 @@ export function App() {
             <Route path="/learn/:topicId" element={<LearnPage />} />
             <Route path="/time-complexity" element={<TimeComplexityPage />} />
             <Route path="/graphs" element={<GraphsPage />} />
+            <Route path="/trees" element={<TreesPage />} />
+            <Route path="/database" element={<DatabasePage />} />
+            <Route path="/stacks-queues" element={<StacksQueuesPage />} />
+            <Route path="/os" element={<OsPage />} />
             <Route path="/striver-a2z" element={<StriverA2ZPage />} />
             <Route path="/interview-prep" element={<InterviewPrepPage />} />
             <Route path="/visualizer" element={<VisualizerPage />} />
