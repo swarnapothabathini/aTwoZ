@@ -84,8 +84,8 @@ export const Navbar: React.FC = () => {
           </div>
         </Link>
 
-        {/* Desktop Nav */}
-        <nav className="hidden xl:flex items-center gap-1">
+        {/* Desktop Nav: Compact Icons with Hover Tooltips + Core CS Dropdown */}
+        <nav className="hidden lg:flex items-center gap-0.5">
           {navItems.map((item) => {
             const Icon = item.icon;
             return (
@@ -93,16 +93,19 @@ export const Navbar: React.FC = () => {
                 key={item.to}
                 to={item.to}
                 end={item.end}
+                aria-label={item.label}
                 className={({ isActive }) =>
-                  `inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
+                  `group relative inline-flex h-8 w-8 items-center justify-center rounded-lg transition ${
                     isActive
                       ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300'
                       : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white'
                   }`
                 }
               >
-                <Icon className="h-3.5 w-3.5" />
-                <span>{item.label}</span>
+                <Icon className="h-4 w-4" />
+                <span className="pointer-events-none absolute top-full left-1/2 z-50 mt-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-slate-900 px-2 py-1 text-[11px] font-medium text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100 dark:bg-slate-700">
+                  {item.label}
+                </span>
               </NavLink>
             );
           })}
@@ -221,7 +224,7 @@ export const Navbar: React.FC = () => {
           <button
             type="button"
             onClick={() => setMobileOpen((o) => !o)}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 xl:hidden dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 lg:hidden dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
             aria-label="Toggle navigation menu"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -231,7 +234,7 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 py-3 xl:hidden dark:border-slate-800 dark:bg-slate-950">
+        <div className="border-t border-slate-200 bg-white px-4 py-3 lg:hidden dark:border-slate-800 dark:bg-slate-950">
           <nav className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
             {navItems.map((item) => {
               const Icon = item.icon;

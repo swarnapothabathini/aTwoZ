@@ -1,47 +1,28 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Briefcase, CheckCircle2, Code2, Sparkles, Terminal } from 'lucide-react';
+import { ArrowRight, Briefcase, CheckCircle2, Code2, Search, Sparkles, Terminal } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { ALL_PROBLEMS } from '../data/problems';
 import { DifficultyBadge } from '../components/common/DifficultyBadge';
 import { CodeBlock } from '../components/code/CodeBlock';
+import {
+  STL_CATEGORIES,
+  STL_COMPLEXITY_TABLE,
+  STL_ITEMS,
+  type StlCategory,
+} from '../data/stlCheatSheetData';
+import {
+  JAVA_COL_CATEGORIES,
+  JAVA_COL_ITEMS,
+  JAVA_COMPLEXITY_TABLE,
+  type JavaColCategory,
+} from '../data/javaCollectionsData';
+import {
+  DSA_PATTERNS_FULL,
+  PATTERN_CATEGORIES,
+  type PatternCategory,
+} from '../data/dsaPatternsData';
 import type { TrackId } from '../types/dsa';
-
-const STL_GUIDE = [
-  {
-    name: 'vector<int> & sort',
-    desc: 'Dynamic contiguous array with O(1) amortized push_back. Custom comparator sorting in O(n log n).',
-    code: `vector<int> v = {5, 2, 9, 1};
-sort(v.begin(), v.end(), greater<int>()); // Descending`,
-  },
-  {
-    name: 'unordered_map vs map',
-    desc: 'unordered_map gives O(1) average hash lookup; map uses a Red-Black Tree for O(log n) sorted keys.',
-    code: `unordered_map<int, int> freq;
-for (int x : arr) freq[x]++;`,
-  },
-  {
-    name: 'priority_queue (Heap)',
-    desc: 'Default is Max-Heap; pass greater<T> for Min-Heap. Essential for Top-K & Dijkstra.',
-    code: `priority_queue<int, vector<int>, greater<int>> minH;`,
-  },
-  {
-    name: 'set / unordered_set',
-    desc: 'Stores unique keys. std::set supports lower_bound() in O(log n).',
-    code: `set<int> s = {10, 20, 30};
-auto it = s.lower_bound(15); // points to 20`,
-  },
-];
-
-const DSA_PATTERNS = [
-  { title: 'Two Pointers & Sliding Window', topics: 'Arrays, Strings', complexity: 'O(n) time, O(1) space' },
-  { title: 'Binary Search on Answers', topics: 'Monotonic Optimization', complexity: 'O(n log R)' },
-  { title: 'Fast & Slow Pointers', topics: 'Linked Lists, Cycles', complexity: 'O(n) time, O(1) space' },
-  { title: 'Monotonic Stack / Deque', topics: 'Next Greater, Sliding Max', complexity: 'O(n) amortized' },
-  { title: 'Top-K / Two Heaps', topics: 'Streams, Scheduling', complexity: 'O(n log k)' },
-  { title: 'BFS / DFS / Topo Sort / DSU', topics: 'Graphs, Grids', complexity: 'O(V + E)' },
-  { title: 'Pick/Not-Pick & State DP', topics: 'Recursion, Knapsack, LCS', complexity: 'O(states × transitions)' },
-];
 
 const COLLECTION_TABS: Array<{ id: TrackId; label: string }> = [
   { id: 'company-interview', label: 'Company Interview (D)' },
@@ -52,8 +33,14 @@ const COLLECTION_TABS: Array<{ id: TrackId; label: string }> = [
 
 export const InterviewPrepPage: React.FC = () => {
   const { progress } = useApp();
-  const [activeTab, setActiveTab] = useState<'problems' | 'patterns' | 'stl'>('problems');
+  const [activeTab, setActiveTab] = useState<'problems' | 'patterns' | 'stl' | 'java'>('problems');
   const [collection, setCollection] = useState<'all' | TrackId>('all');
+  const [stlCat, setStlCat] = useState<'all' | StlCategory>('all');
+  const [stlQuery, setStlQuery] = useState('');
+  const [javaCat, setJavaCat] = useState<'all' | JavaColCategory>('all');
+  const [javaQuery, setJavaQuery] = useState('');
+  const [patCat, setPatCat] = useState<'all' | PatternCategory>('all');
+  const [patQuery, setPatQuery] = useState('');
 
   useEffect(() => {
     document.title = 'Interview Preparation & Collections B–E — DSA MASTERY';
@@ -83,6 +70,7 @@ export const InterviewPrepPage: React.FC = () => {
             { id: 'problems', label: 'Problem Collections (B–E)' },
             { id: 'patterns', label: 'Frequently Tested Patterns' },
             { id: 'stl', label: 'C++ STL Cheat Sheet' },
+            { id: 'java', label: 'Java Collections Cheat Sheet' },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -168,16 +156,97 @@ export const InterviewPrepPage: React.FC = () => {
       )}
 
       {activeTab === 'patterns' && (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {DSA_PATTERNS.map((pat) => (
-            <div key={pat.title} className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/70">
-              <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
-                <Code2 className="h-4 w-4" />
-                <span className="text-xs font-bold uppercase tracking-wider">{pat.topics}</span>
+        <div className="space-y-5">
+          {/* Pattern Filter & Search */}
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/70">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap gap-1.5">
+                {PATTERN_CATEGORIES.map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setPatCat(cat.id)}
+                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                      patCat === cat.id
+                        ? 'bg-indigo-600 text-white'
+                        : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                    }`}
+                  >
+                    {cat.label}
+                  </button>
+                ))}
               </div>
-              <h3 className="mt-2 text-base font-bold text-slate-900 dark:text-white">{pat.title}</h3>
-              <div className="mt-2 inline-block rounded-md bg-slate-100 px-2 py-1 font-mono text-xs text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                {pat.complexity}
+              <div className="relative w-full sm:w-64">
+                <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
+                <input
+                  type="text"
+                  value={patQuery}
+                  onChange={(e) => setPatQuery(e.target.value)}
+                  placeholder="Search Sliding Window, DP, DSU..."
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-3 text-xs text-slate-800 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                />
+              </div>
+            </div>
+          </div>
+
+          {DSA_PATTERNS_FULL.filter((pat) => {
+            const catOk = patCat === 'all' || pat.category === patCat;
+            const q = patQuery.trim().toLowerCase();
+            const qOk =
+              !q ||
+              pat.title.toLowerCase().includes(q) ||
+              pat.topics.toLowerCase().includes(q) ||
+              pat.intuition.toLowerCase().includes(q) ||
+              pat.classicProblems.some((cp) => cp.toLowerCase().includes(q));
+            return catOk && qOk;
+          }).map((pat) => (
+            <div key={pat.id} className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4 dark:border-slate-800 dark:bg-slate-900/70">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <span className="rounded-lg bg-indigo-600 px-2 py-0.5 font-mono text-xs font-bold text-white">
+                    {pat.number}
+                  </span>
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-white">{pat.title}</h3>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-indigo-50 px-2 py-0.5 text-[11px] font-bold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+                    <Code2 className="h-3 w-3" /> {pat.topics}
+                  </span>
+                  <span className="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                    {pat.timeComplexity} | Space {pat.spaceComplexity}
+                  </span>
+                </div>
+              </div>
+
+              <div className="grid gap-4 lg:grid-cols-12">
+                <div className="lg:col-span-6 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-800/40">
+                  <div className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                    When to Use (Trigger Signals)
+                  </div>
+                  <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs text-slate-700 dark:text-slate-300">
+                    {pat.triggerSignals.map((sig) => (
+                      <li key={sig}>{sig}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="lg:col-span-6 rounded-xl bg-slate-50 p-3.5 text-xs sm:text-sm leading-relaxed text-slate-700 dark:bg-slate-800/50 dark:text-slate-300">
+                  <span className="font-bold text-slate-900 dark:text-white">Core Idea: </span>
+                  {pat.intuition}
+                </div>
+              </div>
+
+              <CodeBlock code={pat.templateCode} title={pat.templateTitle} />
+
+              <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                <span className="font-bold text-slate-600 dark:text-slate-400">Must-Solve Problems:</span>
+                {pat.classicProblems.map((cp) => (
+                  <span
+                    key={cp}
+                    className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                  >
+                    {cp}
+                  </span>
+                ))}
               </div>
             </div>
           ))}
@@ -185,15 +254,207 @@ export const InterviewPrepPage: React.FC = () => {
       )}
 
       {activeTab === 'stl' && (
-        <div className="space-y-4">
-          {STL_GUIDE.map((item) => (
-            <div key={item.name} className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3 dark:border-slate-800 dark:bg-slate-900/70">
-              <div className="flex items-center gap-2">
-                <Terminal className="h-4 w-4 text-indigo-500" />
-                <h3 className="font-bold text-slate-900 dark:text-white">{item.name}</h3>
+        <div className="space-y-5">
+          {/* STL Filter & Search */}
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4 dark:border-slate-800 dark:bg-slate-900/70">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap gap-1.5">
+                {STL_CATEGORIES.map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setStlCat(cat.id)}
+                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                      stlCat === cat.id
+                        ? 'bg-indigo-600 text-white'
+                        : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                    }`}
+                  >
+                    {cat.label}
+                  </button>
+                ))}
+              </div>
+              <div className="relative w-full sm:w-60">
+                <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
+                <input
+                  type="text"
+                  value={stlQuery}
+                  onChange={(e) => setStlQuery(e.target.value)}
+                  placeholder="Search stack, pair, iterator..."
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-3 text-xs text-slate-800 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                />
+              </div>
+            </div>
+
+            {/* Quick Complexity Reference Table */}
+            <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+              <table className="w-full text-left text-xs">
+                <thead className="bg-slate-100 dark:bg-slate-800">
+                  <tr>
+                    <th className="px-3 py-2">Container</th>
+                    <th className="px-3 py-2">Access</th>
+                    <th className="px-3 py-2">Insert (End)</th>
+                    <th className="px-3 py-2">Insert (Mid)</th>
+                    <th className="px-3 py-2">Search</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200 font-mono dark:divide-slate-800">
+                  {STL_COMPLEXITY_TABLE.map((r) => (
+                    <tr key={r.container} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                      <td className="px-3 py-2 font-bold text-indigo-600 dark:text-indigo-400">{r.container}</td>
+                      <td className="px-3 py-2">{r.access}</td>
+                      <td className="px-3 py-2 text-emerald-600 dark:text-emerald-400">{r.insertEnd}</td>
+                      <td className="px-3 py-2">{r.insertMid}</td>
+                      <td className="px-3 py-2">{r.search}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* STL Container & Utility Cards */}
+          {STL_ITEMS.filter((item) => {
+            const catOk = stlCat === 'all' || item.category === stlCat;
+            const q = stlQuery.trim().toLowerCase();
+            const qOk =
+              !q ||
+              item.name.toLowerCase().includes(q) ||
+              item.desc.toLowerCase().includes(q) ||
+              item.header.toLowerCase().includes(q);
+            return catOk && qOk;
+          }).map((item) => (
+            <div key={item.id} className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3 dark:border-slate-800 dark:bg-slate-900/70">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Terminal className="h-4 w-4 text-indigo-500" />
+                  <h3 className="font-bold text-slate-900 dark:text-white">{item.name}</h3>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                    {item.header}
+                  </span>
+                  <span className="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                    {item.complexity}
+                  </span>
+                </div>
               </div>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">{item.desc}</p>
               <CodeBlock code={item.code} title={item.name} />
+              <div className="rounded-xl bg-amber-50/70 px-3 py-2 text-xs text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
+                <span className="font-bold">Interview Tip: </span>
+                {item.tip}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+      {activeTab === 'java' && (
+        <div className="space-y-5">
+          {/* Java Filter & Search */}
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4 dark:border-slate-800 dark:bg-slate-900/70">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap gap-1.5">
+                {JAVA_COL_CATEGORIES.map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setJavaCat(cat.id)}
+                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                      javaCat === cat.id
+                        ? 'bg-indigo-600 text-white'
+                        : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                    }`}
+                  >
+                    {cat.label}
+                  </button>
+                ))}
+              </div>
+              <div className="relative w-full sm:w-64">
+                <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
+                <input
+                  type="text"
+                  value={javaQuery}
+                  onChange={(e) => setJavaQuery(e.target.value)}
+                  placeholder="Search HashMap, TreeSet, ArrayDeque..."
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-3 text-xs text-slate-800 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                />
+              </div>
+            </div>
+
+            {/* Java Complexity Reference Table */}
+            <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+              <table className="w-full text-left text-xs">
+                <thead className="bg-slate-100 dark:bg-slate-800">
+                  <tr>
+                    <th className="px-3 py-2">Collection</th>
+                    <th className="px-3 py-2">Get / Peek</th>
+                    <th className="px-3 py-2">Add / Offer / Put</th>
+                    <th className="px-3 py-2">Remove / Poll</th>
+                    <th className="px-3 py-2">Contains / Search</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200 font-mono dark:divide-slate-800">
+                  {JAVA_COMPLEXITY_TABLE.map((r) => (
+                    <tr key={r.collection} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                      <td className="px-3 py-2 font-bold text-indigo-600 dark:text-indigo-400">{r.collection}</td>
+                      <td className="px-3 py-2">{r.getPeek}</td>
+                      <td className="px-3 py-2 text-emerald-600 dark:text-emerald-400">{r.addOffer}</td>
+                      <td className="px-3 py-2">{r.removePoll}</td>
+                      <td className="px-3 py-2">{r.containsSearch}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Java Collection Cards */}
+          {JAVA_COL_ITEMS.filter((item) => {
+            const catOk = javaCat === 'all' || item.category === javaCat;
+            const q = javaQuery.trim().toLowerCase();
+            const qOk =
+              !q ||
+              item.name.toLowerCase().includes(q) ||
+              item.desc.toLowerCase().includes(q) ||
+              item.methods.some((m) => m.method.toLowerCase().includes(q));
+            return catOk && qOk;
+          }).map((item) => (
+            <div key={item.id} className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4 dark:border-slate-800 dark:bg-slate-900/70">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Terminal className="h-4 w-4 text-indigo-500" />
+                  <h3 className="font-bold text-slate-900 dark:text-white">{item.name}</h3>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                    {item.pkg}
+                  </span>
+                  <span className="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                    {item.complexity}
+                  </span>
+                </div>
+              </div>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">{item.desc}</p>
+
+              {/* All Methods Reference */}
+              <div className="grid gap-2 sm:grid-cols-2">
+                {item.methods.map((m) => (
+                  <div key={m.method} className="rounded-xl border border-slate-200 bg-slate-50/70 p-2.5 text-xs dark:border-slate-800 dark:bg-slate-800/40">
+                    <div className="flex items-center justify-between gap-2 font-mono">
+                      <span className="font-bold text-indigo-600 dark:text-indigo-400">{m.method}</span>
+                      <span className="shrink-0 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">{m.complexity}</span>
+                    </div>
+                    <div className="mt-1 text-slate-600 dark:text-slate-300">{m.desc}</div>
+                  </div>
+                ))}
+              </div>
+
+              <CodeBlock code={item.code} language="java" title={item.name} />
+              <div className="rounded-xl bg-amber-50/70 px-3 py-2 text-xs text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
+                <span className="font-bold">Interview Tip: </span>
+                {item.tip}
+              </div>
             </div>
           ))}
         </div>
