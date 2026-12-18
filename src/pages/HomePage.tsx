@@ -4,13 +4,18 @@ import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
+  Clock,
   Code2,
   Compass,
   Cpu,
+  Database,
   Flame,
+  GitFork,
   Layers,
+  Network,
   Sparkles,
   Target,
+  Terminal,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { TOPICS, getTopicById } from '../data/topics';
@@ -202,6 +207,61 @@ export const HomePage: React.FC = () => {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Mastery Modules & Core CS Hub */}
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+              Deep-Dive Mastery Modules &amp; Core CS
+            </h2>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+              Dedicated interactive guides with SVG diagrams, multi-language code, and interview cheatsheets.
+            </p>
+          </div>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { to: '/time-complexity', title: 'Time Complexity', desc: 'All 15 classes O(1)–O(n!), Master Theorem & 1-Sec Simulator', badge: '15 Classes', icon: Clock, color: 'text-indigo-500' },
+            { to: '/trees', title: 'Trees & Advanced Trees', desc: 'BT, BST, AVL, Red-Black, Heap, Trie, Segment, Fenwick, B+ Tree', badge: '14 Trees • 4 Langs', icon: GitFork, color: 'text-emerald-500' },
+            { to: '/stacks-queues', title: 'Stacks & Queues', desc: 'LIFO, Circular Queue, Deque, Monotonic Patterns & 12 Problems', badge: '12 Problems', icon: Layers, color: 'text-sky-500' },
+            { to: '/graphs', title: 'Graphs & Advanced Graphs', desc: 'BFS/DFS, Dijkstra, Bellman-Ford, Kruskal, Prim, Tarjan, Max Flow', badge: '15 Algorithms', icon: Network, color: 'text-amber-500' },
+            { to: '/database', title: 'Core CS: Database (DBMS)', desc: 'Intro, ER, SQL Joins/Window, 1NF–BCNF, B+ Tree, ACID, MVCC, CAP', badge: '16 Sections', icon: Database, color: 'text-purple-500' },
+            { to: '/os', title: 'Core CS: Operating Systems', desc: 'Dual-Mode, Syscalls, Scheduling, Mutex, Deadlocks, Paging, Linux', badge: '10 Sections', icon: Cpu, color: 'text-rose-500' },
+            { to: '/interview-prep', title: 'STL, Java & 16 Patterns', desc: 'Complete C++ STL, Java Collections & 16 Coding Patterns Playbook', badge: 'Cheat Sheets', icon: Sparkles, color: 'text-teal-500' },
+            { to: '/code-visualizer', title: 'Code Studio & Visualizer', desc: 'Breakpoints, Recursion Call Stack, 2D DP, Grid A* & Sorting Race', badge: 'Interactive', icon: Terminal, color: 'text-indigo-600' },
+          ].map((mod) => {
+            const Icon = mod.icon;
+            return (
+              <Link
+                key={mod.to}
+                to={mod.to}
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900/70 dark:hover:border-indigo-800"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <Icon className={`h-5 w-5 ${mod.color}`} />
+                    <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                      {mod.badge}
+                    </span>
+                  </div>
+                  <h3 className="mt-3 text-base font-bold text-slate-900 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-400">
+                    {mod.title}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                    {mod.desc}
+                  </p>
+                </div>
+                <div className="mt-4 flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+                  <span>Explore Module</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
