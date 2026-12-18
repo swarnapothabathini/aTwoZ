@@ -11,6 +11,8 @@ import { PracticePage } from './pages/PracticePage';
 import { ProgressPage } from './pages/ProgressPage';
 import { NotesPage } from './pages/NotesPage';
 import { ProblemPage } from './pages/ProblemPage';
+import { TimeComplexityPage } from './pages/TimeComplexityPage';
+import { GraphsPage } from './pages/GraphsPage';
 
 export function App() {
   return (
@@ -21,6 +23,8 @@ export function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/learn" element={<Navigate to="/learn/basics" replace />} />
             <Route path="/learn/:topicId" element={<LearnPage />} />
+            <Route path="/time-complexity" element={<TimeComplexityPage />} />
+            <Route path="/graphs" element={<GraphsPage />} />
             <Route path="/striver-a2z" element={<StriverA2ZPage />} />
             <Route path="/interview-prep" element={<InterviewPrepPage />} />
             <Route path="/visualizer" element={<VisualizerPage />} />

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import {
   BookOpen,
+  Clock,
   Code2,
   Compass,
   Cpu,
@@ -11,6 +12,7 @@ import {
   ListChecks,
   Menu,
   Moon,
+  Network,
   Search,
   Sparkles,
   Sun,
@@ -28,6 +30,8 @@ export const Navbar: React.FC = () => {
   const navItems = [
     { to: '/', label: UI_TEXT.nav.home[language], icon: Home, end: true },
     { to: '/learn', label: UI_TEXT.nav.learn[language], icon: BookOpen },
+    { to: '/time-complexity', label: 'Complexity', icon: Clock },
+    { to: '/graphs', label: 'Graphs', icon: Network },
     { to: '/striver-a2z', label: UI_TEXT.nav.striver[language], icon: ListChecks },
     { to: '/interview-prep', label: UI_TEXT.nav.interview[language], icon: Sparkles },
     { to: '/visualizer', label: UI_TEXT.nav.visualizer[language], icon: Cpu },

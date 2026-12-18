@@ -143,6 +143,19 @@ export const LearnPage: React.FC = () => {
             <div className="mt-4 rounded-xl border border-slate-100 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/50">
               <TheoryDiagram type={theory.visualType} />
             </div>
+            {topic.id === 'graphs' && (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-200 bg-indigo-50/60 p-3.5 dark:border-indigo-900 dark:bg-indigo-950/30">
+                <span className="text-xs font-semibold text-indigo-900 dark:text-indigo-200">
+                  Explore detailed sections &amp; SVG diagrams for Kruskal, Prim, Dijkstra, Bellman-Ford, Tarjan Bridges, Kosaraju SCC &amp; Max Flow.
+                </span>
+                <Link
+                  to="/graphs"
+                  className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
+                >
+                  Open Graphs &amp; Advanced Graphs Guide →
+                </Link>
+              </div>
+            )}
           </section>
 
           {/* Terminology */}
@@ -208,9 +221,17 @@ export const LearnPage: React.FC = () => {
 
           {/* Complexity, Pros/Cons, Mistakes, FAQs */}
           <section className="rounded-2xl border border-slate-200 bg-white p-6 space-y-5 dark:border-slate-800 dark:bg-slate-900/70">
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-              Time &amp; Space Complexity
-            </h2>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+                Time &amp; Space Complexity
+              </h2>
+              <Link
+                to="/time-complexity"
+                className="inline-flex items-center gap-1 rounded-lg bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-950"
+              >
+                Full O(1)–O(n!) Visual Guide →
+              </Link>
+            </div>
             <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
               <table className="w-full text-left text-xs">
                 <thead className="bg-slate-100 dark:bg-slate-800">
